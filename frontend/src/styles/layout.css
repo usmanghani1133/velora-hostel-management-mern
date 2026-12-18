@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Page Shells: Public Navbar, Footer, Admin Sidebar & Responsive Layout
+   ========================================================================== */
+
+/* Public Top Navbar */
+.velora-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  z-index: var(--z-sticky);
+}
+
+.velora-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-dark);
+  color: var(--palette-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.velora-brand-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  letter-spacing: -0.03em;
+}
+
+.velora-nav-link {
+  color: var(--color-text-secondary) !important;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding: 0.5rem 0.875rem !important;
+  border-radius: var(--radius-md);
+  transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.velora-nav-link:hover {
+  color: var(--color-primary) !important;
+  background-color: var(--palette-slate-100);
+}
+
+/* Public Footer */
+.velora-footer {
+  background-color: var(--palette-navy-950);
+  color: var(--palette-slate-300);
+}
+
+.velora-footer-link {
+  color: var(--palette-slate-300);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+.velora-footer-link:hover {
+  color: var(--palette-white);
+}
+
+/* Admin Workspace Shell */
+.admin-shell {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--color-bg-app);
+}
+
+.admin-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background-color: var(--sidebar-bg);
+  color: var(--palette-white);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: var(--z-sidebar);
+}
+
+.admin-sidebar-brand {
+  padding: 1.375rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.admin-sidebar-section-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(203, 213, 225, 0.6);
+  padding: 0 0.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.admin-nav-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.admin-nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: var(--palette-white);
+}
+
+.admin-nav-link.active {
+  background-color: var(--color-secondary);
+  color: var(--palette-white);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+}
+
+.admin-sidebar-footer {
+  margin-top: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-workspace-content {
+  padding: 1.75rem 2rem 2.5rem;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.admin-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.admin-page-title {
+  font-size: 1.625rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.admin-page-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  margin-bottom: 0;
+}
+
+/* Mobile Admin Header */
+.admin-mobile-header {
+  background-color: var(--sidebar-bg);
+  color: var(--palette-white);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sidebar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 991.98px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+
+  .admin-sidebar-desktop {
+    display: none;
+  }
+
+  .admin-workspace-content {
+    padding: 1.25rem 1rem 2rem;
+  }
+}

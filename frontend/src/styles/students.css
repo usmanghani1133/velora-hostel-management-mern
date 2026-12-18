@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Student Management Page Styles
+   ========================================================================== */
+
+.velora-toolbar-card {
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-xs);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.velora-search-input-wrap {
+  position: relative;
+}
+
+.velora-search-icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.velora-search-input {
+  padding-left: 2.5rem !important;
+}
+
+.velora-cnic-badge {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  background-color: var(--palette-slate-100);
+  color: var(--palette-slate-700);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.velora-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.velora-detail-item {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.95rem;
+}
+
+.velora-detail-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}

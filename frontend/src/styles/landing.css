@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Public Landing Page Styles
+   ========================================================================== */
+
+.velora-hero-section {
+  background-color: var(--color-surface);
+  background-image: radial-gradient(rgba(29, 78, 216, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-bottom: 1px solid var(--color-border);
+  padding: 4.5rem 0 5rem;
+}
+
+.velora-hero-title {
+  font-size: clamp(2.15rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-primary-dark);
+}
+
+.velora-hero-lead {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+}
+
+.velora-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.velora-hero-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.velora-hero-frame {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.velora-landing-section {
+  padding: 4.75rem 0;
+}
+
+.velora-landing-section-alt {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.velora-section-eyebrow {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.velora-feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.velora-step-number {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-secondary);
+  color: var(--palette-white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.velora-why-card {
+  border-left: 4px solid var(--color-secondary);
+}
+
+.velora-contact-box {
+  background-color: var(--color-primary-dark);
+  color: var(--palette-white);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .velora-hero-section {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .velora-landing-section {
+    padding: 3.25rem 0;
+  }
+}

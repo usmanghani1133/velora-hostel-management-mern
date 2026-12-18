@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Authentication Pages (Signup & Signin Split Showcase)
+   ========================================================================== */
+
+.velora-auth-wrapper {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  padding: 2.75rem 0;
+}
+
+.velora-auth-shell {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.velora-auth-aside {
+  background-color: var(--color-primary-dark);
+  color: var(--palette-white);
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.velora-auth-aside-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.velora-auth-aside-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.925rem;
+  color: #cbd5e1;
+}
+
+.velora-auth-aside-check {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(37, 99, 235, 0.35);
+  color: #93c5fd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.velora-auth-form-pane {
+  padding: 2.5rem 2.75rem;
+}
+
+.velora-password-toggle {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-subtle);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.velora-password-toggle:hover {
+  background-color: var(--palette-slate-200);
+  color: var(--color-text-primary);
+}
+
+.velora-strength-meter {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--palette-slate-200);
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.velora-strength-bar {
+  height: 100%;
+  transition: width var(--duration-normal) ease, background-color var(--duration-normal) ease;
+}
+
+@media (max-width: 767.98px) {
+  .velora-auth-form-pane,
+  .velora-auth-aside {
+    padding: 1.75rem 1.375rem;
+  }
+}

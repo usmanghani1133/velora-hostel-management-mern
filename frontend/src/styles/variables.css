@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Velora Design System — Three-Layer CSS Tokens
+   1. Primitive Tokens (raw palette, spacing, type, radii, shadows)
+   2. Semantic Tokens (brand, surfaces, text, status)
+   3. Component Tokens (buttons, cards, sidebar, tables, inputs)
+   ========================================================================== */
+
+:root {
+  /* 1. PRIMITIVE TOKENS */
+  --palette-navy-950: #071426;
+  --palette-navy-900: #0b1e3b;
+  --palette-navy-800: #0f2547;
+  --palette-navy-700: #163567;
+
+  --palette-royal-700: #1e40af;
+  --palette-royal-600: #1d4ed8;
+  --palette-royal-500: #2563eb;
+  --palette-royal-100: #dbeafe;
+  --palette-royal-50: #eff6ff;
+
+  --palette-slate-900: #0f172a;
+  --palette-slate-700: #334155;
+  --palette-slate-600: #475569;
+  --palette-slate-500: #64748b;
+  --palette-slate-300: #cbd5e1;
+  --palette-slate-200: #e2e8f0;
+  --palette-slate-100: #f1f5f9;
+  --palette-slate-50: #f8fafc;
+  --palette-white: #ffffff;
+
+  --palette-green-700: #15803d;
+  --palette-green-600: #16a34a;
+  --palette-green-100: #dcfce7;
+
+  --palette-amber-700: #b45309;
+  --palette-amber-500: #d97706;
+  --palette-amber-100: #fef3c7;
+
+  --palette-red-700: #b91c1c;
+  --palette-red-600: #dc2626;
+  --palette-red-100: #fee2e2;
+
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(11, 30, 59, 0.05);
+  --shadow-sm: 0 2px 6px rgba(11, 30, 59, 0.06), 0 1px 2px rgba(11, 30, 59, 0.04);
+  --shadow-md: 0 10px 24px -6px rgba(11, 30, 59, 0.1), 0 4px 10px -4px rgba(11, 30, 59, 0.05);
+  --shadow-lg: 0 20px 40px -12px rgba(11, 30, 59, 0.16);
+
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-modal: 1050;
+
+  /* 2. SEMANTIC TOKENS */
+  --color-primary: var(--palette-navy-800);
+  --color-primary-dark: var(--palette-navy-900);
+  --color-primary-light: var(--palette-navy-700);
+  --color-secondary: var(--palette-royal-600);
+  --color-secondary-hover: var(--palette-royal-700);
+  --color-secondary-soft: var(--palette-royal-50);
+
+  --color-bg-app: #f4f7fb;
+  --color-surface: var(--palette-white);
+  --color-surface-subtle: var(--palette-slate-50);
+  --color-border: var(--palette-slate-200);
+  --color-border-strong: var(--palette-slate-300);
+
+  --color-text-primary: var(--palette-slate-900);
+  --color-text-secondary: var(--palette-slate-600);
+  --color-text-muted: var(--palette-slate-500);
+
+  --color-success-text: var(--palette-green-700);
+  --color-success-bg: var(--palette-green-100);
+  --color-warning-text: var(--palette-amber-700);
+  --color-warning-bg: var(--palette-amber-100);
+  --color-danger-text: var(--palette-red-700);
+  --color-danger-bg: var(--palette-red-100);
+
+  /* 3. COMPONENT TOKENS */
+  --sidebar-width: 264px;
+  --sidebar-bg: var(--palette-navy-900);
+  --navbar-height: 74px;
+  --card-radius: var(--radius-xl);
+  --card-border: 1px solid var(--color-border);
+  --card-shadow: var(--shadow-sm);
+  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.25);
+}
