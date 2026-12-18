@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Public Landing Page — Architectural Monochrome & Realistic Console Preview
+   ========================================================================== */
+
+/* Hero Canvas */
+.bw-hero {
+  position: relative;
+  background-color: var(--bw-white);
+  border-bottom: 1px solid var(--bw-border);
+  padding: 4.5rem 0 5.25rem;
+  overflow: hidden;
+}
+
+.bw-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
+  pointer-events: none;
+}
+
+.bw-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--bw-border);
+  background-color: var(--bw-alabaster);
+  color: var(--bw-charcoal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bw-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--bw-obsidian);
+  display: inline-block;
+}
+
+.bw-hero-title {
+  font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  color: var(--bw-obsidian);
+}
+
+.bw-hero-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--bw-graphite-600);
+  max-width: 540px;
+}
+
+.bw-hero-metrics-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--bw-border);
+}
+
+.bw-hero-metric-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bw-graphite-500);
+  font-weight: 600;
+}
+
+.bw-hero-metric-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bw-obsidian);
+}
+
+/* Realistic Hostel Dashboard Preview Mockup */
+.bw-preview-shell {
+  position: relative;
+  background-color: var(--bw-white);
+  border: 1px solid var(--bw-zinc-300);
+  border-radius: 1rem;
+  box-shadow: 0 28px 60px -18px rgba(9, 9, 11, 0.22), 0 8px 20px -10px rgba(9, 9, 11, 0.1);
+  overflow: hidden;
+}
+
+.bw-preview-topbar {
+  background-color: var(--bw-alabaster);
+  border-bottom: 1px solid var(--bw-border);
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bw-preview-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.bw-preview-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--bw-zinc-300);
+}
+
+.bw-preview-url {
+  font-size: 0.72rem;
+  color: var(--bw-graphite-600);
+  background-color: var(--bw-white);
+  border: 1px solid var(--bw-border);
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+}
+
+.bw-preview-tabs {
+  display: inline-flex;
+  background-color: var(--bw-ash);
+  border: 1px solid var(--bw-border);
+  border-radius: 0.5rem;
+  padding: 0.2rem;
+  gap: 0.15rem;
+}
+
+.bw-preview-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0.32rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--bw-graphite-600);
+  border-radius: 0.375rem;
+  z-index: 1;
+}
+
+.bw-preview-tab.active {
+  color: var(--bw-white);
+}
+
+.bw-preview-tab-pill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bw-obsidian);
+  border-radius: 0.375rem;
+  z-index: -1;
+}
+
+.bw-preview-body {
+  padding: 1.15rem;
+  background-color: var(--bw-white);
+}
+
+.bw-preview-kpi {
+  border: 1px solid var(--bw-border);
+  background-color: var(--bw-alabaster);
+  border-radius: 0.65rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.bw-preview-kpi-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bw-graphite-500);
+  font-weight: 600;
+}
+
+.bw-preview-kpi-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--bw-obsidian);
+  line-height: 1.25;
+}
+
+.bw-preview-bar-track {
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--bw-ash);
+  overflow: hidden;
+  border: 1px solid var(--bw-border);
+}
+
+.bw-preview-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--bw-obsidian);
+}
+
+.bw-preview-ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--bw-border);
+  border-radius: 0.55rem;
+  background-color: var(--bw-white);
+  font-size: 0.8rem;
+}
+
+.bw-preview-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--bw-border);
+  background-color: var(--bw-alabaster);
+  color: var(--bw-obsidian);
+  white-space: nowrap;
+}
+
+.bw-preview-chip-dark {
+  background-color: var(--bw-obsidian);
+  border-color: var(--bw-obsidian);
+  color: var(--bw-white);
+}
+
+/* Editorial Content Sections */
+.bw-section {
+  padding: 5.25rem 0;
+  background-color: var(--bw-white);
+}
+
+.bw-section-alt {
+  background-color: var(--bw-alabaster);
+  border-top: 1px solid var(--bw-border);
+  border-bottom: 1px solid var(--bw-border);
+}
+
+.bw-section-dark {
+  background-color: var(--bw-obsidian);
+  color: var(--bw-white);
+  padding: 5.25rem 0;
+}
+
+.bw-section-dark h2,
+.bw-section-dark h4,
+.bw-section-dark h5 {
+  color: var(--bw-white);
+}
+
+.bw-section-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bw-graphite-500);
+  margin-bottom: 0.65rem;
+}
+
+.bw-section-dark .bw-section-eyebrow {
+  color: #a1a1aa;
+}
+
+.bw-heading-lg {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Architectural Cards & Workflow Steps */
+.bw-card {
+  background-color: var(--bw-white);
+  border: 1px solid var(--bw-border);
+  border-radius: 0.9rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.bw-card:hover {
+  border-color: var(--bw-obsidian);
+  box-shadow: 0 18px 36px -18px rgba(9, 9, 11, 0.18);
+}
+
+.bw-feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.65rem;
+  background-color: var(--bw-obsidian);
+  color: var(--bw-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.bw-step-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 0.5rem;
+  background-color: var(--bw-obsidian);
+  color: var(--bw-white);
+  font-family: 'JetBrains Mono', var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bw-dark-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.9rem;
+  padding: 1.75rem;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.bw-dark-card:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+.bw-contact-monolith {
+  background-color: var(--bw-obsidian);
+  color: var(--bw-white);
+  border-radius: 1.25rem;
+  padding: 2.75rem;
+  border: 1px solid var(--bw-charcoal);
+  box-shadow: 0 24px 48px -18px rgba(9, 9, 11, 0.25);
+}
+
+.bw-contact-monolith h2 {
+  color: var(--bw-white);
+}
+
+.bw-contact-info-tile {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  padding: 0.95rem 1.1rem;
+}
+
+@media (max-width: 767.98px) {
+  .bw-hero {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .bw-section,
+  .bw-section-dark {
+    padding: 3.5rem 0;
+  }
+
+  .bw-contact-monolith {
+    padding: 1.75rem 1.35rem;
+  }
+}

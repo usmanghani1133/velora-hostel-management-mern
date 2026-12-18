@@ -13,7 +13,7 @@ This document prepares you to confidently explain every concept, design choice, 
 **Answer:** React is an open-source JavaScript library created by Meta for building fast, interactive user interfaces using reusable UI pieces called components and a virtual DOM that efficiently updates only what changed on the screen.
 
 ### 3. What are components in React?
-**Answer:** Components are independent, reusable building blocks of a React UI. For example, in Velora we have shared components like `Navbar.jsx`, `Footer.jsx`, `Sidebar.jsx`, and `ProtectedRoute.jsx`, as well as page components like `Dashboard.jsx` and `Students.jsx`.
+**Answer:** Components are independent, reusable building blocks of a React UI. In Velora, public components (`Navbar.jsx`, `Footer.jsx`, `DashboardPreview.jsx`) live in `frontend/src/public/components/`, while protected admin components (`Sidebar.jsx`, `ProtectedRoute.jsx`) live in `frontend/src/admin/components/`.
 
 ### 4. What is the difference between Props and State?
 **Answer:** **Props** (properties) are read-only inputs passed *from a parent component down to a child component* (for example, `children` passed into `ProtectedRoute`). **State** is mutable data managed *inside a component* using `useState` (for example, `students`, `searchTerm`, or `loading` inside `Students.jsx`).
@@ -139,13 +139,19 @@ This document prepares you to confidently explain every concept, design choice, 
 Keeping each concern separate makes debugging, testing, and explaining code much easier.
 
 ### 38. How is global error handling implemented in `server.js`?
-**Answer:** Controllers pass unexpected errors to `next(error)`. At the bottom of `server.js`, a 4-parameter Express error middleware `(err, req, res, next)` translates Mongoose `CastError` (400), `ValidationError` (400), and MongoDB duplicate key error `11000` (409) into clean JSON error messages for the frontend.
+**Answer:** Controllers pass unexpected errors to `next(error)`. At the bottom of `server.js`, a 4-parameter Express error middleware `(err, req, res, next)` logs technical details on the server (`console.error`), translates Mongoose `CastError` (400), `ValidationError` (400), and duplicate key `11000` (409), and returns clean user-friendly messages (e.g., `503` for database outages) so raw driver details never leak to the browser.
 
 ### 39. Why is `bcryptjs` preferred over native C++ `bcrypt` in student Windows projects?
 **Answer:** `bcryptjs` is pure JavaScript with zero native C++ build-tool dependencies (`node-gyp` / Python / Visual Studio Build Tools), so `npm install` succeeds reliably across Windows, macOS, and Linux machines while implementing the exact same Blowfish password-hashing algorithm.
 
 ### 40. How does `api.js` help maintain clean frontend code?
-**Answer:** `frontend/src/services/api.js` centralizes the base API URL, `fetch()` calls, `Authorization` header injection, JSON error extraction, and `401` session expiration handling in one place so individual React pages stay focused on state and UI rendering.
+**Answer:** `frontend/src/services/api.js` centralizes the base API URL (`VITE_API_URL` or localhost fallback), `fetch()` calls, `Authorization` header injection, clean user-friendly error formatting, and `401` session expiration handling in one place so public and admin React pages stay simple and focused.
+
+### 41. Why did we organize `frontend/src/` into `public/` and `admin/` folders?
+**Answer:** Separating `public/` (Landing, Signup, Signin, Navbar, Footer) from `admin/` (Dashboard, Students, Rooms, Allocations, Sidebar, ProtectedRoute) keeps concerns cleanly isolated. The public site uses a monochrome Black & White theme with Framer Motion animations without interfering with the protected admin portal styles or CRUD logic, making the codebase easy to navigate and explain.
+
+### 42. How does Framer Motion work in this project while keeping accessibility safe?
+**Answer:** We use `framer-motion` (`motion`, `AnimatePresence`, `whileInView`, `layoutId`) for hero reveals, scroll animations, hover feedback, and interactive tabs in `DashboardPreview.jsx`. Wrapping the router inside `<MotionConfig reducedMotion="user">` in `App.jsx` ensures users who enable "Reduce Motion" in their OS do not experience jarring movement.
 
 ---
 
@@ -167,17 +173,15 @@ Keeping each concern separate makes debugging, testing, and explaining code much
 - **`server.js`**: Loads environment variables from `.env` (or an optional `ENV_FILE` such as `.env.atlas`), initializes Express, CORS, JSON middleware, health check, route mounts, 404 handler, and centralized error middleware.
 
 ### Frontend (`frontend/src/`)
-- **`styles/*.css` & `index.css`**: Three-layer CSS design tokens (`variables.css`), global typography/accessibility (`global.css`), page shells (`layout.css`), reusable components (`components.css`), and page-specific stylesheets (`landing.css`, `auth.css`, `dashboard.css`, `students.css`, `rooms.css`, `allocations.css`) imported in cascade order by `index.css`.
-- **`services/api.js`**: Central `fetch()` client, JWT `localStorage` session helpers, and currency/date/initials formatters.
-- **`components/ProtectedRoute.jsx`**: Protects private routes by validating token presence/expiry.
-- **`components/Navbar.jsx` & `components/Footer.jsx`**: Public navigation and footer for Landing and Auth pages.
-- **`components/Sidebar.jsx`**: Responsive admin navigation (`Dashboard`, `Students`, `Rooms`, `Allocations`, `Logout`) with admin avatar initials.
-- **`pages/Landing.jsx`**: Public landing page with Hero, About, Features, Why Choose Velora, and Contact sections.
-- **`pages/Signup.jsx` & `pages/Signin.jsx`**: Split-screen admin authentication forms with inline validation, password visibility toggles, and password strength meter.
-- **`pages/Dashboard.jsx`**: Live KPI stat cards, bed utilization breakdown, quick actions, and recent activity tables.
-- **`pages/Students.jsx`**: Searchable/sortable Student CRUD table with View Details, Add/Edit, and Delete confirmation modals plus room status badges.
-- **`pages/Rooms.jsx`**: Filterable Room CRUD table showing bed occupancy progress bars, Available Capacity, Monthly Fee, Status badges, and View Room Residents modal.
-- **`pages/Allocations.jsx`**: Room assignment form with live preview, Active/Released count filters, student/room search, Release confirmation modal, and Delete confirmation.
+- **`styles/*.css` & `index.css`**: Shared base CSS (`variables.css`, `global.css`, `components.css`) combined with scoped Black & White public stylesheets (`public/styles/public.css`, `landing.css`, `auth.css`) and admin portal stylesheets (`admin/styles/admin-layout.css`, `dashboard.css`, `students.css`, `rooms.css`, `allocations.css`) imported in cascade order by `index.css`.
+- **`services/api.js`**: Central `fetch()` client, JWT `localStorage` session helpers, error normalization, and currency/date/initials formatters.
+- **`public/components/` (`Navbar.jsx`, `Footer.jsx`, `DashboardPreview.jsx`)**: Monochrome sticky header with mobile drawer, architectural obsidian footer, and interactive Framer Motion dashboard preview mockup.
+- **`public/pages/` (`Landing.jsx`, `Signup.jsx`, `Signin.jsx`)**: Luxury Black & White landing page with scroll reveals plus split-panel admin authentication pages with inline validation and password strength meter.
+- **`admin/components/` (`ProtectedRoute.jsx`, `Sidebar.jsx`)**: JWT route protection wrapper and responsive admin sidebar (`Dashboard`, `Students`, `Rooms`, `Allocations`, `Logout`).
+- **`admin/pages/Dashboard.jsx`**: Live KPI stat cards, bed utilization breakdown, quick actions, and recent activity tables.
+- **`admin/pages/Students.jsx`**: Searchable/sortable Student CRUD table with View Details, Add/Edit, and Delete confirmation modals plus room status badges.
+- **`admin/pages/Rooms.jsx`**: Filterable Room CRUD table showing bed occupancy progress bars, Available Capacity, Monthly Fee, Status badges, and View Room Residents modal.
+- **`admin/pages/Allocations.jsx`**: Room assignment form with live preview, Active/Released count filters, student/room search, Release confirmation modal, and Delete confirmation.
 
 ---
 

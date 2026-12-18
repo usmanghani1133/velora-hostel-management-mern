@@ -9,7 +9,7 @@ import {
   getAllocations,
   getRooms,
   updateRoom,
-} from '../services/api';
+} from '../../services/api';
 
 const ROOM_TYPES = ['Single', 'Double', 'Triple', 'Shared'];
 const DEFAULT_CAPACITY_BY_TYPE = {

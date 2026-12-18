@@ -1,6 +1,6 @@
 # Velora Hostel Management System (MERN Stack)
 
-A clean, beginner-friendly, full-stack educational web application built with the **MERN Stack** (**MongoDB**, **Express.js**, **React.js**, **Node.js**) and **Bootstrap 5** for managing hostel students, rooms, and room allocations.
+A clean, beginner-friendly, full-stack educational web application built with the **MERN Stack** (**MongoDB**, **Express.js**, **React.js**, **Node.js**), **Bootstrap 5**, and **Framer Motion** for managing hostel students, rooms, and bed allocations.
 
 > **Educational Project Notice:** This project is an independent academic implementation designed for BS Software Engineering practical demonstrations and university viva examinations.
 
@@ -8,18 +8,18 @@ A clean, beginner-friendly, full-stack educational web application built with th
 
 ## 1. Project Introduction
 
-Hostel administrators often struggle with manual paper registers or disconnected spreadsheets when tracking student admissions, bed availability, and room assignments. **Velora Hostel Management System** provides a centralized, web-based administration portal where an authorized hostel administrator can securely register, sign in, view real-time hostel occupancy statistics, manage student and room records, and allocate or release hostel beds with enforced validation rules.
+Hostel administrators often struggle with manual paper registers or disconnected spreadsheets when tracking student admissions, bed availability, and room assignments. **Velora Hostel Management System** provides a modern, monochrome public landing experience paired with a secure, centralized administration portal where an authorized hostel administrator can register, sign in, view real-time MongoDB occupancy statistics, manage student and room records, and allocate or release hostel beds with enforced validation rules.
 
 ---
 
 ## 2. Project Objectives
 
 - Implement a clean, separated **Client–Server REST API architecture** using React (Vite) on the frontend and Express.js on the backend.
-- Store and retrieve persistent hostel records in a dedicated local MongoDB database (`velora_hostel_db`).
+- Organize the frontend cleanly into dedicated **`public/`** (monochrome marketing & onboarding) and **`admin/`** (protected hostel operations) folders.
+- Enhance user interactions on the public website using **Framer Motion** animations while respecting OS reduced-motion preferences (`MotionConfig`).
+- Store and retrieve persistent hostel records in **MongoDB** (`velora_hostel_db` locally or via MongoDB Atlas).
 - Secure admin access using **bcryptjs** password hashing and **JWT (JSON Web Token)** authentication.
-- Provide complete **CRUD (Create, Read, Update, Delete)** functionality for Students and Rooms.
 - Enforce real-world **Room Allocation business rules** (no duplicate active allocations per student, no over-capacity bookings, automatic occupancy synchronization on allocation and release).
-- Maintain clean, readable JavaScript code suitable for learning and explaining during a university viva.
 
 ---
 
@@ -27,38 +27,49 @@ Hostel administrators often struggle with manual paper registers or disconnected
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Frontend** | HTML5, CSS3, JavaScript (ES6+) | Core web structure, custom styling, and client logic |
-| **UI Library** | React.js (Vite) & Bootstrap 5 | Functional components (`useState`, `useEffect`), responsive UI, modals, and tables |
+| **Frontend Core** | HTML5, CSS3, JavaScript (ES6+) | Semantic structure, modular CSS tokens, client logic |
+| **UI & Motion** | React.js (Vite), Bootstrap 5, Framer Motion | Functional components (`useState`, `useEffect`), responsive grids/tables/modals, smooth animations with reduced-motion support |
 | **Routing** | React Router DOM (`v6`) | Public navigation and JWT-protected admin routes |
-| **Backend** | Node.js & Express.js | RESTful API server, routing, middleware, and error handling |
-| **Database** | MongoDB & Mongoose ODM | NoSQL document storage and schema modeling |
-| **Security** | JWT (`jsonwebtoken`) & `bcryptjs` | Token-based route protection and password hashing |
-| **Config** | `dotenv` & `cors` | Environment configuration and cross-origin communication |
+| **Backend** | Node.js & Express.js | RESTful API server, routing, middleware, and sanitized error handling |
+| **Database** | MongoDB & Mongoose ODM | NoSQL document storage, schema validation, and partial unique indexes |
+| **Security** | JWT (`jsonwebtoken`) & `bcryptjs` | Stateless bearer token protection and salted password hashing |
+| **Config** | `dotenv` & `cors` | Environment configuration and origin-restricted CORS |
 
 ---
 
-## 4. Main Features
+## 4. Architecture & Layer Explanations
 
-1. **Public Landing Page**: Navigation bar, Hero section, About Velora, Main Features, Why Choose Velora, Contact section, and Footer.
-2. **Admin Authentication**:
-   - Signup with field validation, email format check, password confirmation, and `bcryptjs` hashing.
-   - Signin with `bcrypt.compare` verification, JWT generation, and `localStorage` session persistence.
-   - Protected dashboard and management routes (`ProtectedRoute`) plus Logout functionality.
-3. **Live Admin Dashboard**:
-   - Real-time MongoDB counts for Total Students, Total Rooms, Available Rooms, and Occupied Rooms.
-   - Recent Students table, Recent Allocations table, and Quick Action shortcuts.
-4. **Student Management (CRUD)**:
-   - Add, view, edit, delete, and search students by name or email.
-   - Captures Full Name, Email, Phone Number, CNIC, Address, and Registration Date.
-   - Prevents deleting a student who currently holds an active room allocation.
-5. **Room Management (CRUD)**:
-   - Add, view, edit, and delete rooms (`Single`, `Double`, `Triple`, `Shared`).
-   - Automatically calculates Available Capacity and displays `Available` / `Full` status badges.
-   - Validates room capacity against occupied beds and prevents deleting rooms with active allocations.
-6. **Room Allocation & Release**:
-   - Assign available rooms to unallocated students with Allocation Date and Monthly Fee.
-   - Automatically increments `occupiedBeds` and flips room status to `Full` when capacity is reached.
-   - Release an active room allocation (`PUT /api/allocations/:id/release`) to decrement occupancy and restore availability.
+### Public Frontend (`frontend/src/public/`)
+- Styled with a luxury minimal **Black & White** monochrome design system scoped inside `.velora-public` (`public/styles/`).
+- **`components/Navbar.jsx` & `components/Footer.jsx`**: Sticky frosted monochrome navbar with section scroll links (`Home`, `About`, `Features`, `Contact`), auth buttons (`Sign In`, `Get Started`), animated mobile drawer, and obsidian footer.
+- **`components/DashboardPreview.jsx`**: Interactive hero mockup showcasing sample occupancy metrics and animated room/bed sync tabs using Framer Motion `AnimatePresence` and `layoutId`.
+- **`pages/Landing.jsx`**: Staggered hero entrance, About & 3-Step Workflow section, 6-card Features bento grid, dark architectural "Why Choose Velora" strip, and Contact section.
+- **`pages/Signup.jsx` & `pages/Signin.jsx`**: Split-screen monochrome admin registration and login pages with inline field validation, password toggles, strength meter, and clean API feedback.
+
+### Admin Frontend (`frontend/src/admin/`)
+- Protected behind `ProtectedRoute.jsx`, which verifies a valid non-expired JWT before rendering admin workspaces.
+- **`components/Sidebar.jsx`**: Persistent desktop sidebar and responsive mobile menu (`Dashboard`, `Students`, `Rooms`, `Allocations`, `Logout`).
+- **`pages/Dashboard.jsx`**: Displays live MongoDB statistics (Total Students, Total Rooms, Available Rooms, Occupied Rooms), bed utilization progress bar, Quick Actions, and recent activity tables.
+- **`pages/Students.jsx`**: Complete Student CRUD (Add, View, Debounced Search, Sort, Edit, Delete confirmation) with allocation status indicators.
+- **`pages/Rooms.jsx`**: Complete Room CRUD (`Single`, `Double`, `Triple`, `Shared`), filters, capacity progress bars, and resident modal inspection.
+- **`pages/Allocations.jsx`**: Rule-checked Room Allocation & Release workspace that previews occupancy impact and blocks invalid/duplicate bookings.
+
+### Shared Frontend Layer (`frontend/src/services/` & `frontend/src/styles/`)
+- **`services/api.js`**: Centralizes `fetch()` REST calls, `Authorization: Bearer <token>` injection, token validation helpers, clean 5xx/network error normalization, and date/currency formatters.
+- **`styles/`**: Shared base CSS tokens (`variables.css`), typography/focus accessibility (`global.css`), and reusable modals/badges/tables (`components.css`).
+
+### Backend (`backend/`)
+- **`src/server.js`**: Initializes Express, CORS origin normalization, JSON parsing, `/api/health` readiness check, REST route mounts, 404 handler, and centralized error middleware (logs technical DB errors on server logs while returning clean messages to clients).
+- **`src/config/db.js`**: Connects Mongoose to MongoDB (`MONGO_URI` or local fallback) and caches/reuses active connections cleanly for both local runs and serverless deployments.
+- **`src/middleware/authMiddleware.js`**: Verifies JWT bearer tokens and attaches authenticated admin records to `req.user`.
+- **`src/models/`, `controllers/`, `routes/`**: Strict MVC-style separation across Users, Students, Rooms, Allocations, and Dashboard aggregations.
+
+### Database (`velora_hostel_db`)
+- **Collections**:
+  1. `users` — Admin accounts (`fullName`, `email`, bcrypt-hashed `password`, timestamps).
+  2. `students` — Student directory (`fullName`, `email`, `phoneNumber`, `cnic`, `address`, `registrationDate`, timestamps).
+  3. `rooms` — Hostel rooms (`roomNumber`, `roomType`, `totalCapacity`, `occupiedBeds`, `monthlyFee`, `status`, timestamps).
+  4. `allocations` — Bed assignments (`student` ObjectId ref, `room` ObjectId ref, `allocationDate`, `monthlyFee`, `status`, `releasedAt`, timestamps) with a partial unique index preventing two `Active` allocations for one student.
 
 ---
 
@@ -71,37 +82,43 @@ velora-hostel-management-mern/
 │   ├── public/
 │   │   └── favicon.svg
 │   ├── src/
-│   │   ├── assets/
-│   │   │   └── hero-hostel.svg
-│   │   ├── components/
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── Footer.jsx
-│   │   │   ├── Sidebar.jsx
-│   │   │   └── ProtectedRoute.jsx
-│   │   ├── pages/
-│   │   │   ├── Landing.jsx
-│   │   │   ├── Signup.jsx
-│   │   │   ├── Signin.jsx
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── Students.jsx
-│   │   │   ├── Rooms.jsx
-│   │   │   └── Allocations.jsx
+│   │   ├── public/
+│   │   │   ├── components/
+│   │   │   │   ├── DashboardPreview.jsx
+│   │   │   │   ├── Footer.jsx
+│   │   │   │   └── Navbar.jsx
+│   │   │   ├── pages/
+│   │   │   │   ├── Landing.jsx
+│   │   │   │   ├── Signin.jsx
+│   │   │   │   └── Signup.jsx
+│   │   │   └── styles/
+│   │   │       ├── auth.css
+│   │   │       ├── landing.css
+│   │   │       └── public.css
+│   │   ├── admin/
+│   │   │   ├── components/
+│   │   │   │   ├── ProtectedRoute.jsx
+│   │   │   │   └── Sidebar.jsx
+│   │   │   ├── pages/
+│   │   │   │   ├── Allocations.jsx
+│   │   │   │   ├── Dashboard.jsx
+│   │   │   │   ├── Rooms.jsx
+│   │   │   │   └── Students.jsx
+│   │   │   └── styles/
+│   │   │       ├── admin-layout.css
+│   │   │       ├── allocations.css
+│   │   │       ├── dashboard.css
+│   │   │       ├── rooms.css
+│   │   │       └── students.css
 │   │   ├── services/
 │   │   │   └── api.js
 │   │   ├── styles/
-│   │   │   ├── variables.css
-│   │   │   ├── global.css
-│   │   │   ├── layout.css
 │   │   │   ├── components.css
-│   │   │   ├── landing.css
-│   │   │   ├── auth.css
-│   │   │   ├── dashboard.css
-│   │   │   ├── students.css
-│   │   │   ├── rooms.css
-│   │   │   └── allocations.css
+│   │   │   ├── global.css
+│   │   │   └── variables.css
 │   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
+│   │   ├── index.css
+│   │   └── main.jsx
 │   ├── .env.example
 │   ├── .vercelignore
 │   ├── index.html
@@ -148,15 +165,12 @@ velora-hostel-management-mern/
 
 ---
 
-## 6. Database Information
+## 6. Main Application Workflow
 
-- **Database Engine:** Local MongoDB (`127.0.0.1:27017`)
-- **Database Name:** `velora_hostel_db`
-- **Collections:**
-  1. `users` — Admin accounts (`fullName`, `email`, hashed `password`, timestamps).
-  2. `students` — Student directory (`fullName`, `email`, `phoneNumber`, `cnic`, `address`, `registrationDate`, timestamps).
-  3. `rooms` — Hostel rooms (`roomNumber`, `roomType`, `totalCapacity`, `occupiedBeds`, `monthlyFee`, `status`, timestamps).
-  4. `allocations` — Bed assignments (`student` ObjectId ref, `room` ObjectId ref, `allocationDate`, `monthlyFee`, `status`, `releasedAt`, timestamps).
+1. **Public Entry (`/`):** Visitors browse the Black & White landing page (`Home`, `About`, `Features`, `Contact`) and interactive Dashboard Preview, then click **Get Started** or **Sign In**.
+2. **Admin Onboarding (`/signup` -> `/signin`):** The admin registers with validation (`bcryptjs` password hashing in `users`), signs in, and receives a signed JWT stored for session requests.
+3. **Hostel Configuration (`/rooms` & `/students`):** The admin adds hostel rooms (`Single`, `Double`, `Triple`, `Shared`) with capacities and fees, and registers students with CNIC, contact details, and address.
+4. **Bed Allocation & Release (`/allocations`):** Selecting an unallocated student and an available room atomically increments `occupiedBeds`, switches room status to `Full` if capacity is reached, and updates live `/dashboard` KPIs. Releasing an allocation reverses occupancy cleanly.
 
 ---
 
@@ -205,8 +219,8 @@ velora-hostel-management-mern/
 
 ### Prerequisites
 - **Node.js** (v18 or later recommended) & **npm**
-- **MongoDB Community Server** installed and running locally on port `27017`
-- **MongoDB Compass** (optional, for inspecting database records visually)
+- **MongoDB Community Server** running locally on port `27017` (or a **MongoDB Atlas** cluster URI)
+- **MongoDB Compass** (optional, for visually inspecting records)
 
 ### Step 1: Configure Backend Environment
 Inside `backend/`, copy `.env.example` to `.env`:
@@ -216,7 +230,7 @@ cd backend
 cp .env.example .env
 ```
 
-Update `JWT_SECRET` in `backend/.env` with your own secret string:
+Update `JWT_SECRET` in `backend/.env` with your secret key:
 
 ```env
 PORT=5000
@@ -225,8 +239,10 @@ JWT_SECRET=your_local_jwt_secret_key
 CLIENT_URL=http://localhost:5173
 ```
 
-### Step 2: Install Dependencies
-Install backend and frontend dependencies separately:
+### Step 2: Configure Frontend Environment (Optional Locally)
+`frontend/src/services/api.js` defaults to `http://localhost:5000/api` locally. For custom API origins, copy `frontend/.env.example` to `frontend/.env`.
+
+### Step 3: Install Dependencies
 
 ```bash
 cd backend
@@ -238,87 +254,35 @@ npm install
 
 ---
 
-## 9. How to Run Backend
+## 9. How to Run Backend & Frontend
 
-Make sure your local MongoDB service is running, then start the Express API server:
-
+### Start Backend
 ```bash
 cd backend
 npm run dev
 ```
-
-Or for standard Node execution:
-
+Or standard Node execution:
 ```bash
 npm start
 ```
-
-Or, after configuring `backend/.env.atlas` from `backend/.env.atlas.example`, start against MongoDB Atlas without modifying your local `.env`:
-
+Or, using `backend/.env.atlas` for MongoDB Atlas without changing local `.env`:
 ```bash
 npm run start:atlas
 ```
+The Express API runs at `http://localhost:5000` (health check: `http://localhost:5000/api/health`).
 
-The backend API will run at `http://localhost:5000` (health check: `http://localhost:5000/api/health`).
-
----
-
-## 10. How to Run Frontend
-
-Open a second terminal window and start the Vite development server:
-
+### Start Frontend
+Open a second terminal window:
 ```bash
 cd frontend
 npm run dev
 ```
-
 Open `http://localhost:5173` in your browser.
 
 ---
 
-## 11. MongoDB Compass Instructions
+## 10. MongoDB Compass Instructions
 
-1. Open **MongoDB Compass** on your computer.
-2. Connect using the URI:
-   ```text
-   mongodb://127.0.0.1:27017
-   ```
-3. Click **Connect**.
-4. In the left sidebar, click on the **`velora_hostel_db`** database (created automatically once the backend saves its first document).
-5. Inspect the four collections:
-   - **`users`** — Notice that `password` is stored as a secure bcrypt hash (never plain text).
-   - **`students`** — Contains all registered student documents.
-   - **`rooms`** — Displays `totalCapacity`, `occupiedBeds`, and `status` (`Available` or `Full`).
-   - **`allocations`** — Displays `student` and `room` ObjectId references along with `status` (`Active` or `Released`).
-
----
-
-## 12. Screenshots Section
-
-Add screenshots of your running application before pushing to GitHub (`docs/screenshots/` or similar folder):
-
-| Screen | Description | Preview |
-| :--- | :--- | :--- |
-| **Landing Page** | Public homepage with Hero, Features, and Navigation | *Add screenshot after demo capture* |
-| **Sign Up & Sign In** | Admin authentication screens | *Add screenshot after demo capture* |
-| **Admin Dashboard** | Live MongoDB statistics and recent tables | *Add screenshot after demo capture* |
-| **Student Management** | Student CRUD table, search, and modal form | *Add screenshot after demo capture* |
-| **Room Management** | Room CRUD table showing capacity and status badges | *Add screenshot after demo capture* |
-| **Room Allocation** | Allocation form and Active/Released table | *Add screenshot after demo capture* |
-| **MongoDB Compass** | Live documents inside `velora_hostel_db` | *Add screenshot after demo capture* |
-
----
-
-## GitHub Repository Preparation
-
-Ensure `.env` and `node_modules/` remain excluded via `.gitignore`, then initialize and commit to your public `velora-hostel-management-mern` repository after reviewing all files:
-
-```bash
-git init
-git status
-git add .
-git commit -m "Initial commit: Velora Hostel Management System (MERN Stack)"
-git branch -M main
-git remote add origin https://github.com/<your-username>/velora-hostel-management-mern.git
-git push -u origin main
-```
+1. Open **MongoDB Compass** and connect to `mongodb://127.0.0.1:27017` (or your Atlas URI).
+2. Open the **`velora_hostel_db`** database.
+3. Inspect the four collections (`users`, `students`, `rooms`, `allocations`) to confirm bcrypt-hashed passwords, room occupancies, and allocation references.

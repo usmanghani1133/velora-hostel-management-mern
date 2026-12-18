@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Public Authentication Pages — Monochrome Split Showcase (Signup & Signin)
+   ========================================================================== */
+
+.bw-auth-wrapper {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+  background-color: var(--bw-alabaster);
+  background-image: radial-gradient(rgba(9, 9, 11, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bw-auth-shell {
+  background-color: var(--bw-white);
+  border: 1px solid var(--bw-border);
+  border-radius: 1.15rem;
+  box-shadow: 0 24px 52px -18px rgba(9, 9, 11, 0.16);
+  overflow: hidden;
+}
+
+.bw-auth-aside {
+  background-color: var(--bw-obsidian);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--bw-white);
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.bw-auth-aside h3 {
+  color: var(--bw-white);
+}
+
+.bw-auth-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--bw-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bw-auth-aside-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bw-auth-aside-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: #d4d4d8;
+}
+
+.bw-auth-aside-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--bw-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.bw-auth-form-pane {
+  padding: 2.65rem 2.75rem;
+  background-color: var(--bw-white);
+}
+
+.velora-public .velora-input:focus {
+  border-color: var(--bw-obsidian);
+  box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.12);
+}
+
+.bw-password-toggle {
+  border: 1px solid var(--bw-zinc-300);
+  color: var(--bw-graphite-600);
+  background-color: var(--bw-alabaster);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0 0.9rem;
+}
+
+.bw-password-toggle:hover {
+  background-color: var(--bw-ash);
+  color: var(--bw-obsidian);
+  border-color: var(--bw-obsidian);
+}
+
+.bw-strength-meter {
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--bw-border);
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.bw-strength-bar {
+  height: 100%;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+@media (max-width: 767.98px) {
+  .bw-auth-wrapper {
+    padding: 1.75rem 0;
+  }
+
+  .bw-auth-form-pane,
+  .bw-auth-aside {
+    padding: 1.75rem 1.35rem;
+  }
+}

@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Public Website Design System — Monochrome Luxury Minimal SaaS
+   Palette: Obsidian Black (#09090b), Charcoal (#18181b), Graphite, Alabaster, White
+   ========================================================================== */
+
+.velora-public {
+  --bw-obsidian: #09090b;
+  --bw-charcoal: #18181b;
+  --bw-graphite-900: #27272a;
+  --bw-graphite-600: #52525b;
+  --bw-graphite-500: #71717a;
+  --bw-zinc-300: #d4d4d8;
+  --bw-border: #e4e4e7;
+  --bw-ash: #f4f4f5;
+  --bw-alabaster: #fafafa;
+  --bw-white: #ffffff;
+
+  --color-primary: var(--bw-obsidian);
+  --color-primary-dark: var(--bw-obsidian);
+  --color-secondary: var(--bw-charcoal);
+  --color-bg-app: var(--bw-white);
+  --color-surface: var(--bw-white);
+  --color-border: var(--bw-border);
+  --color-text-primary: var(--bw-obsidian);
+  --color-text-secondary: var(--bw-graphite-600);
+
+  color: var(--bw-obsidian);
+  background-color: var(--bw-white);
+}
+
+.velora-public h1,
+.velora-public h2,
+.velora-public h3,
+.velora-public h4,
+.velora-public h5,
+.velora-public h6 {
+  color: var(--bw-obsidian);
+  letter-spacing: -0.03em;
+}
+
+.velora-public a:focus-visible,
+.velora-public button:focus-visible,
+.velora-public input:focus-visible,
+.velora-public select:focus-visible,
+.velora-public textarea:focus-visible {
+  outline: 2px solid var(--bw-obsidian);
+  outline-offset: 2px;
+}
+
+.bw-mono {
+  font-family: 'JetBrains Mono', var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monochrome Buttons */
+.bw-btn-primary {
+  background-color: var(--bw-obsidian);
+  border: 1px solid var(--bw-obsidian);
+  color: var(--bw-white);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.bw-btn-primary:hover,
+.bw-btn-primary:focus-visible {
+  background-color: var(--bw-graphite-900);
+  border-color: var(--bw-graphite-900);
+  color: var(--bw-white);
+  box-shadow: 0 10px 24px -8px rgba(9, 9, 11, 0.35);
+}
+
+.bw-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.bw-btn-outline {
+  background-color: var(--bw-white);
+  border: 1px solid var(--bw-zinc-300);
+  color: var(--bw-obsidian);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.bw-btn-outline:hover,
+.bw-btn-outline:focus-visible {
+  background-color: var(--bw-alabaster);
+  border-color: var(--bw-obsidian);
+  color: var(--bw-obsidian);
+}
+
+.bw-btn-inverted {
+  background-color: var(--bw-white);
+  border: 1px solid var(--bw-white);
+  color: var(--bw-obsidian);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: 0.5rem;
+  padding: 0.6875rem 1.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.bw-btn-inverted:hover,
+.bw-btn-inverted:focus-visible {
+  background-color: var(--bw-ash);
+  color: var(--bw-obsidian);
+}
+
+.bw-inline-link {
+  color: var(--bw-obsidian);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--bw-zinc-300);
+  transition: text-decoration-color 160ms ease;
+}
+
+.bw-inline-link:hover {
+  color: var(--bw-obsidian);
+  text-decoration-color: var(--bw-obsidian);
+}
+
+/* Monochrome Navbar */
+.bw-navbar {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--bw-border);
+  z-index: 40;
+}
+
+.bw-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.5rem;
+  background-color: var(--bw-obsidian);
+  color: var(--bw-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bw-brand-mark-inverted {
+  background-color: var(--bw-white);
+  color: var(--bw-obsidian);
+}
+
+.bw-brand-wordmark {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--bw-obsidian);
+  letter-spacing: -0.04em;
+}
+
+.bw-nav-link {
+  background: transparent;
+  border: none;
+  color: var(--bw-graphite-600);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.45rem;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.bw-nav-link:hover {
+  color: var(--bw-obsidian);
+  background-color: var(--bw-ash);
+}
+
+.bw-mobile-drawer {
+  overflow: hidden;
+  border-top: 1px solid var(--bw-border);
+}
+
+/* Monochrome Footer */
+.bw-footer {
+  background-color: var(--bw-obsidian);
+  color: #a1a1aa;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bw-footer h5,
+.bw-footer h6 {
+  color: var(--bw-white);
+}
+
+.bw-footer-link {
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.bw-footer-link:hover {
+  color: var(--bw-white);
+}

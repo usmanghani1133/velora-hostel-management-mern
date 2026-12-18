@@ -12,7 +12,7 @@ import {
   getStudents,
   releaseAllocation,
   toDateInputValue,
-} from '../services/api';
+} from '../../services/api';
 
 function Allocations() {
   const [allocations, setAllocations] = useState([]);

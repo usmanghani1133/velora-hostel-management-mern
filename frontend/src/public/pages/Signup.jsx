@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { signupAdmin } from '../services/api';
+import { signupAdmin } from '../../services/api';
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
@@ -13,14 +14,16 @@ const getPasswordStrength = (password) => {
   if (password.length >= 8 && /[A-Z]/.test(password)) score += 1;
   if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) score += 1;
 
-  if (score <= 1) return { label: 'Weak', width: '33%', color: '#DC2626' };
-  if (score === 2) return { label: 'Fair', width: '66%', color: '#D97706' };
-  return { label: 'Strong', width: '100%', color: '#16A34A' };
+  if (score <= 1) return { label: 'Weak', width: '33%', color: '#71717a' };
+  if (score === 2) return { label: 'Fair', width: '66%', color: '#3f3f46' };
+  return { label: 'Strong', width: '100%', color: '#09090b' };
 };
 
 function Signup() {
   const navigate = useNavigate();
   const redirectTimerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -42,22 +45,26 @@ function Signup() {
     };
   }, []);
 
-  const validateSingleField = (name, value, currentData = formData) => {
+  const validateSingleField = (name, value, currentValues = formData) => {
     if (name === 'fullName') {
       if (!value.trim()) return 'Full name is required.';
       if (value.trim().length < 2) return 'Full name must be at least 2 characters.';
+      return '';
     }
     if (name === 'email') {
       if (!value.trim()) return 'Email address is required.';
       if (!EMAIL_REGEX.test(value.trim())) return 'Enter a valid email address.';
+      return '';
     }
     if (name === 'password') {
       if (!value) return 'Password is required.';
       if (value.length < 6) return 'Password must be at least 6 characters.';
+      return '';
     }
     if (name === 'confirmPassword') {
       if (!value) return 'Please confirm your password.';
-      if (value !== currentData.password) return 'Passwords do not match.';
+      if (value !== currentValues.password) return 'Passwords do not match.';
+      return '';
     }
     return '';
   };
@@ -66,7 +73,6 @@ function Signup() {
     const { name, value } = event.target;
     const updated = { ...formData, [name]: value };
     setFormData(updated);
-    if (error) setError('');
     if (fieldErrors[name]) {
       setFieldErrors((prev) => ({
         ...prev,
@@ -132,55 +138,56 @@ function Signup() {
   const strength = getPasswordStrength(formData.password);
 
   return (
-    <div className="d-flex flex-column min-vh-100">
+    <div className="velora-public d-flex flex-column min-vh-100">
       <Navbar />
 
-      <main className="velora-auth-wrapper">
+      <main className="bw-auth-wrapper">
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-10 col-xl-9">
-              <div className="velora-auth-shell">
+              <motion.div
+                className="bw-auth-shell"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="row g-0">
-                  {/* Left Brand Panel */}
+                  {/* Left Obsidian Brand Panel */}
                   <div className="col-md-5">
-                    <div className="velora-auth-aside">
+                    <div className="bw-auth-aside">
                       <div>
-                        <span className="velora-pill mb-3" style={{ backgroundColor: 'rgba(29, 78, 216, 0.35)', color: '#BFDBFE' }}>
-                          Admin Onboarding
-                        </span>
-                        <h3 className="text-white fw-bold mb-3">
-                          Velora Hostel Management
-                        </h3>
-                        <p className="small mb-4" style={{ color: '#CBD5E1' }}>
+                        <span className="bw-auth-pill mb-3">Admin Onboarding</span>
+                        <h3 className="fw-bold mb-3">Velora Hostel Management</h3>
+                        <p className="small mb-4" style={{ color: '#a1a1aa' }}>
                           Create an administrator account to unlock real-time student management,
                           room capacity tracking, and conflict-free bed allocations.
                         </p>
 
-                        <ul className="velora-auth-aside-list">
-                          <li className="velora-auth-aside-item">
-                            <span className="velora-auth-aside-check" aria-hidden="true">✓</span>
+                        <ul className="bw-auth-aside-list">
+                          <li className="bw-auth-aside-item">
+                            <span className="bw-auth-aside-check" aria-hidden="true">✓</span>
                             <span>Passwords hashed securely with bcryptjs</span>
                           </li>
-                          <li className="velora-auth-aside-item">
-                            <span className="velora-auth-aside-check" aria-hidden="true">✓</span>
+                          <li className="bw-auth-aside-item">
+                            <span className="bw-auth-aside-check" aria-hidden="true">✓</span>
                             <span>Stateless JWT session protection</span>
                           </li>
-                          <li className="velora-auth-aside-item">
-                            <span className="velora-auth-aside-check" aria-hidden="true">✓</span>
+                          <li className="bw-auth-aside-item">
+                            <span className="bw-auth-aside-check" aria-hidden="true">✓</span>
                             <span>Secure persistence in MongoDB</span>
                           </li>
                         </ul>
                       </div>
 
-                      <div className="pt-4 mt-4 border-top border-white border-opacity-10 small text-white-50">
+                      <div className="pt-4 mt-4 border-top border-white border-opacity-10 small" style={{ color: '#a1a1aa' }}>
                         Single-Admin Educational Portal
                       </div>
                     </div>
                   </div>
 
-                  {/* Right Form Pane */}
+                  {/* Right Monochrome Form Pane */}
                   <div className="col-md-7">
-                    <div className="velora-auth-form-pane">
+                    <div className="bw-auth-form-pane">
                       <h2 className="fw-bold mb-1">Create Admin Account</h2>
                       <p className="text-secondary small mb-4">
                         Fill in your details below to register for the Velora dashboard.
@@ -211,7 +218,7 @@ function Signup() {
                             className={`form-control velora-input ${
                               fieldErrors.fullName ? 'is-invalid' : ''
                             }`}
-                            placeholder="e.g., Usman Tariq"
+                            placeholder="e.g. Muhammad Usman"
                             value={formData.fullName}
                             onChange={handleChange}
                             onBlur={handleBlur}
@@ -273,7 +280,7 @@ function Signup() {
                             />
                             <button
                               type="button"
-                              className="btn velora-password-toggle"
+                              className="btn bw-password-toggle"
                               onClick={() => setShowPassword((prev) => !prev)}
                               aria-label={showPassword ? 'Hide password' : 'Show password'}
                             >
@@ -281,17 +288,17 @@ function Signup() {
                             </button>
                           </div>
                           {formData.password && (
-                            <div className="mt-1">
-                              <div className="velora-strength-meter">
+                            <>
+                              <div className="bw-strength-meter">
                                 <div
-                                  className="velora-strength-bar"
+                                  className="bw-strength-bar"
                                   style={{ width: strength.width, backgroundColor: strength.color }}
                                 />
                               </div>
-                              <small className="text-secondary" style={{ fontSize: '0.75rem' }}>
-                                Strength: <strong style={{ color: strength.color }}>{strength.label}</strong>
-                              </small>
-                            </div>
+                              <div className="small mt-1" style={{ fontSize: '0.75rem', color: '#52525b' }}>
+                                Strength: <span className="fw-semibold">{strength.label}</span>
+                              </div>
+                            </>
                           )}
                           {fieldErrors.password && (
                             <div id="password-error" className="velora-field-error">
@@ -322,7 +329,7 @@ function Signup() {
                             />
                             <button
                               type="button"
-                              className="btn velora-password-toggle"
+                              className="btn bw-password-toggle"
                               onClick={() => setShowConfirmPassword((prev) => !prev)}
                               aria-label={
                                 showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
@@ -338,40 +345,37 @@ function Signup() {
                           )}
                         </div>
 
-                        <button
+                        <motion.button
                           type="submit"
-                          className="btn btn-royal w-100 py-2"
+                          className="bw-btn-primary w-100 py-2"
                           disabled={loading}
+                          whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
                         >
                           {loading ? (
                             <>
                               <span
-                                className="spinner-border spinner-border-sm me-2"
+                                className="spinner-border spinner-border-sm"
                                 role="status"
                                 aria-hidden="true"
                               />
-                              Creating Account...
+                              <span>Creating Account...</span>
                             </>
                           ) : (
                             'Create Admin Account'
                           )}
-                        </button>
+                        </motion.button>
                       </form>
 
                       <p className="text-center small text-secondary mt-4 mb-0">
                         Already have an admin account?{' '}
-                        <Link
-                          to="/signin"
-                          className="fw-semibold text-decoration-none"
-                          style={{ color: '#1D4ED8' }}
-                        >
+                        <Link to="/signin" className="bw-inline-link">
                           Sign In
                         </Link>
                       </p>
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>

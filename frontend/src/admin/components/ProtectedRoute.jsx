@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom';
-import { isTokenValid } from '../services/api';
+import { isTokenValid } from '../../services/api';
 
 /**
  * Blocks unauthenticated access to protected admin routes.

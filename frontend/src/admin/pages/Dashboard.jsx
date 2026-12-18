@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
-import { formatDate, getAuthUser, getDashboardStats, getInitials } from '../services/api';
+import { formatDate, getAuthUser, getDashboardStats, getInitials } from '../../services/api';
 
 function Dashboard() {
   const user = getAuthUser();

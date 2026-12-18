@@ -10,7 +10,7 @@ import {
   getStudents,
   toDateInputValue,
   updateStudent,
-} from '../services/api';
+} from '../../services/api';
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 const CNIC_REGEX = /^\d{5}-?\d{7}-?\d{1}$/;

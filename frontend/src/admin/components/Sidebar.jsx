@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { clearAuthSession, getAuthUser, getInitials } from '../services/api';
+import { clearAuthSession, getAuthUser, getInitials } from '../../services/api';
 
 const NAV_ITEMS = [
   {
