@@ -103,6 +103,7 @@ velora-hostel-management-mern/
 │   │   ├── main.jsx
 │   │   └── index.css
 │   ├── .env.example
+│   ├── .vercelignore
 │   ├── index.html
 │   ├── package.json
 │   ├── vercel.json
@@ -136,6 +137,7 @@ velora-hostel-management-mern/
 │   │   └── server.js
 │   ├── .env.example
 │   ├── .env.atlas.example
+│   ├── .vercelignore
 │   ├── package.json
 │   └── vercel.json
 │

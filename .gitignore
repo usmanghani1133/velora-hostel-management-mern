@@ -28,6 +28,9 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+.vercel
+backend/.vercel
+frontend/.vercel
 
 # Local workspace helper folder (not part of app source)
 UI UX Design Skill/
