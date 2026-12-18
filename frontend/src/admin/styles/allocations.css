@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Room Allocations Page Styles
+   Room Allocations Page Styles — Monochrome Theme
    ========================================================================== */
 
 .velora-summary-strip {
@@ -18,24 +18,29 @@
   align-items: center;
   justify-content: space-between;
   box-shadow: var(--shadow-xs);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.velora-summary-chip:hover {
+  border-color: var(--palette-obsidian);
 }
 
 .velora-summary-chip-value {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
   font-weight: 800;
-  color: var(--color-primary-dark);
+  color: var(--palette-obsidian);
 }
 
 .velora-allocation-form-card {
-  border-top: 3px solid var(--color-secondary);
+  border-top: 3px solid var(--palette-obsidian);
 }
 
 .velora-allocation-preview {
-  background-color: var(--color-secondary-soft);
-  border: 1px solid #bfdbfe;
+  background-color: var(--palette-slate-50);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
-  color: var(--color-primary);
+  color: var(--palette-obsidian);
 }

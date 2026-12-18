@@ -13,7 +13,7 @@ This document prepares you to confidently explain every concept, design choice, 
 **Answer:** React is an open-source JavaScript library created by Meta for building fast, interactive user interfaces using reusable UI pieces called components and a virtual DOM that efficiently updates only what changed on the screen.
 
 ### 3. What are components in React?
-**Answer:** Components are independent, reusable building blocks of a React UI. In Velora, public components (`Navbar.jsx`, `Footer.jsx`, `DashboardPreview.jsx`) live in `frontend/src/public/components/`, while protected admin components (`Sidebar.jsx`, `ProtectedRoute.jsx`) live in `frontend/src/admin/components/`.
+**Answer:** Components are independent, reusable building blocks of a React UI. In Velora, public components (`Navbar.jsx`, `Footer.jsx`, `DashboardPreview.jsx`) live in `frontend/src/public/components/`, while protected admin components (`Sidebar.jsx`, `AdminHeader.jsx`, `ProtectedRoute.jsx`) live in `frontend/src/admin/components/`.
 
 ### 4. What is the difference between Props and State?
 **Answer:** **Props** (properties) are read-only inputs passed *from a parent component down to a child component* (for example, `children` passed into `ProtectedRoute`). **State** is mutable data managed *inside a component* using `useState` (for example, `students`, `searchTerm`, or `loading` inside `Students.jsx`).
@@ -148,10 +148,16 @@ Keeping each concern separate makes debugging, testing, and explaining code much
 **Answer:** `frontend/src/services/api.js` centralizes the base API URL (`VITE_API_URL` or localhost fallback), `fetch()` calls, `Authorization` header injection, clean user-friendly error formatting, and `401` session expiration handling in one place so public and admin React pages stay simple and focused.
 
 ### 41. Why did we organize `frontend/src/` into `public/` and `admin/` folders?
-**Answer:** Separating `public/` (Landing, Signup, Signin, Navbar, Footer) from `admin/` (Dashboard, Students, Rooms, Allocations, Sidebar, ProtectedRoute) keeps concerns cleanly isolated. The public site uses a monochrome Black & White theme with Framer Motion animations without interfering with the protected admin portal styles or CRUD logic, making the codebase easy to navigate and explain.
+**Answer:** Separating `public/` (Landing, Signup, Signin, Navbar, Footer) from `admin/` (Dashboard, Students, Rooms, Allocations, Sidebar, AdminHeader, ProtectedRoute) keeps unauthenticated marketing/auth flows cleanly separated from JWT-protected CRUD workspaces while both share the same unified Black & White design system (`styles/variables.css`, `styles/components.css`). This makes the codebase easy to navigate, maintain, and explain in a viva.
 
 ### 42. How does Framer Motion work in this project while keeping accessibility safe?
-**Answer:** We use `framer-motion` (`motion`, `AnimatePresence`, `whileInView`, `layoutId`) for hero reveals, scroll animations, hover feedback, and interactive tabs in `DashboardPreview.jsx`. Wrapping the router inside `<MotionConfig reducedMotion="user">` in `App.jsx` ensures users who enable "Reduce Motion" in their OS do not experience jarring movement.
+**Answer:** We use `framer-motion` (`motion`, `AnimatePresence`, `whileInView`, `useReducedMotion`, `layoutId`) for landing scroll reveals, interactive tabs in `DashboardPreview.jsx`, Dashboard KPI entrance, the animated SVG bed-occupancy ring, smooth Admin modals, and the responsive mobile sidebar drawer. Wrapping the app inside `<MotionConfig reducedMotion="user">` in `App.jsx` ensures users who enable OS-level reduced motion never experience unwanted animation.
+
+### 43. How is the Admin Panel layout (`Sidebar.jsx`, `AdminHeader.jsx`, `admin-layout.css`) structured?
+**Answer:** The authenticated portal uses a Flexbox shell (`.admin-shell`) pairing a collapsible obsidian-black sidebar (`.admin-sidebar`, expandable/collapsible on desktop with a mobile `AnimatePresence` drawer) and a flexible main workspace (`.admin-main`). At the top of `.admin-main`, `AdminHeader.jsx` renders a sticky frosted header displaying the breadcrumb trail, current page title, welcome subtitle, primary action buttons, and signed-in admin profile chip.
+
+### 44. How are the Dashboard SVG occupancy chart and Recent Activity feed generated from real data?
+**Answer:** Both widgets read directly from `GET /api/dashboard/stats` (`dashboardController.js`). The inline SVG donut ring calculates its circumference and `strokeDashoffset` from `occupiedBeds / totalBeds`, while the `Recent Activity` timeline merges real `recentStudents` and `recentAllocations` documents, sorts them chronologically by timestamp (`createdAt` / `updatedAt`), and renders only genuine database records—zero fake statistics or mock events.
 
 ---
 
@@ -177,11 +183,11 @@ Keeping each concern separate makes debugging, testing, and explaining code much
 - **`services/api.js`**: Central `fetch()` client, JWT `localStorage` session helpers, error normalization, and currency/date/initials formatters.
 - **`public/components/` (`Navbar.jsx`, `Footer.jsx`, `DashboardPreview.jsx`)**: Monochrome sticky header with mobile drawer, architectural obsidian footer, and interactive Framer Motion dashboard preview mockup.
 - **`public/pages/` (`Landing.jsx`, `Signup.jsx`, `Signin.jsx`)**: Luxury Black & White landing page with scroll reveals plus split-panel admin authentication pages with inline validation and password strength meter.
-- **`admin/components/` (`ProtectedRoute.jsx`, `Sidebar.jsx`)**: JWT route protection wrapper and responsive admin sidebar (`Dashboard`, `Students`, `Rooms`, `Allocations`, `Logout`).
-- **`admin/pages/Dashboard.jsx`**: Live KPI stat cards, bed utilization breakdown, quick actions, and recent activity tables.
-- **`admin/pages/Students.jsx`**: Searchable/sortable Student CRUD table with View Details, Add/Edit, and Delete confirmation modals plus room status badges.
-- **`admin/pages/Rooms.jsx`**: Filterable Room CRUD table showing bed occupancy progress bars, Available Capacity, Monthly Fee, Status badges, and View Room Residents modal.
-- **`admin/pages/Allocations.jsx`**: Room assignment form with live preview, Active/Released count filters, student/room search, Release confirmation modal, and Delete confirmation.
+- **`admin/components/` (`ProtectedRoute.jsx`, `Sidebar.jsx`, `AdminHeader.jsx`)**: JWT route protection wrapper, collapsible obsidian black navigation sidebar (`Dashboard`, `Students`, `Rooms`, `Allocations`, `Logout`) with mobile drawer, and sticky workspace top bar with breadcrumbs and profile chip.
+- **`admin/pages/Dashboard.jsx`**: Four live MongoDB KPIs (`Total Students`, `Total Rooms`, `Occupied Beds`, `Available Beds`), animated SVG occupancy ring & utilization bar, Quick Actions, Recent Students/Allocations tables, and real-data Recent Activity timeline.
+- **`admin/pages/Students.jsx`**: Searchable, filterable (`All` / `Allocated` / `Unassigned`), and sortable Student CRUD table with View Details, Add/Edit, and Delete confirmation modals using Framer Motion `AnimatePresence`.
+- **`admin/pages/Rooms.jsx`**: Filterable Room CRUD table showing animated bed occupancy progress bars, Available Capacity, Monthly Fee, Status badges, summary strip, and View Room Residents modal.
+- **`admin/pages/Allocations.jsx`**: Room assignment form with live preview, Active/Released count filters, student/room search, per-row room occupancy progress bars, and Release/Delete confirmation modals.
 
 ---
 
@@ -205,4 +211,4 @@ Let's trace what happens step-by-step when an administrator adds a new student:
 6. **Server Response (`studentController.js`)**:
    - Express returns HTTP `201 Created` with `{ message: 'Student added successfully.', student }`.
 7. **UI Update (`Students.jsx`)**:
-   - `Students.jsx` closes the modal, displays the green success alert banner, calls `fetchStudents()` (`GET /api/students`), updates the `students` React state via `setStudents(data)`, and React re-renders the Bootstrap table immediately showing the newly persisted MongoDB record.
+   - `Students.jsx` closes the modal, displays the success alert banner, calls `fetchStudentsAndAllocations()` (`GET /api/students` & `GET /api/allocations`), updates React state, and re-renders the table immediately showing the newly persisted MongoDB record.

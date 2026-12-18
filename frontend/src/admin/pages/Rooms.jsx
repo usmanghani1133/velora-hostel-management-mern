@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Sidebar from '../components/Sidebar';
+import AdminHeader from '../components/AdminHeader';
 import {
   createRoom,
   deleteRoom,
@@ -29,6 +31,8 @@ const EMPTY_ROOM_FORM = {
 function Rooms() {
   const location = useLocation();
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
+
   const [rooms, setRooms] = useState([]);
   const [allocationsByRoom, setAllocationsByRoom] = useState({});
   const [searchRoom, setSearchRoom] = useState('');
@@ -233,24 +237,53 @@ function Rooms() {
     setStatusFilter('All');
   };
 
+  const availableRoomsCount = rooms.filter((room) => room.status === 'Available').length;
+  const totalBedsCount = rooms.reduce((sum, room) => sum + Number(room.totalCapacity || 0), 0);
+  const occupiedBedsCount = rooms.reduce((sum, room) => sum + Number(room.occupiedBeds || 0), 0);
+
+  const workspaceMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 10 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+      };
+
+  const backdropMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0 },
+        transition: { duration: 0.18 },
+      };
+
+  const dialogMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 10, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 8, scale: 0.98 },
+        transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+      };
+
   return (
     <div className="admin-shell">
       <Sidebar />
 
       <main className="admin-main">
-        <div className="admin-workspace-content velora-fade-in">
-          <div className="admin-page-header">
-            <div>
-              <h1 className="admin-page-title">Room Management</h1>
-              <p className="admin-page-subtitle">
-                Configure rooms, monitor bed capacity, and manage availability status
-              </p>
-            </div>
-            <button type="button" className="btn btn-royal" onClick={openAddModal}>
+        <AdminHeader
+          title="Room Management"
+          breadcrumb="Rooms"
+          subtitle="Configure rooms, monitor bed capacity, and track real-time availability."
+          actions={
+            <button type="button" className="btn btn-navy btn-sm px-3" onClick={openAddModal}>
               + Add Room
             </button>
-          </div>
+          }
+        />
 
+        <motion.div className="admin-workspace-content" {...workspaceMotion}>
           {success && (
             <div className="velora-alert velora-alert-success" role="alert">
               <span>{success}</span>
@@ -274,6 +307,22 @@ function Rooms() {
               />
             </div>
           )}
+
+          {/* Monochrome Summary Strip */}
+          <div className="d-flex flex-wrap gap-2 mb-3">
+            <span className="velora-pill velora-pill-brand tabular-nums">
+              Total Rooms: {rooms.length}
+            </span>
+            <span className="velora-pill velora-pill-brand tabular-nums">
+              Available Rooms: {availableRoomsCount}
+            </span>
+            <span className="velora-pill velora-pill-brand tabular-nums">
+              Total Beds: {totalBedsCount}
+            </span>
+            <span className="velora-pill velora-pill-brand tabular-nums">
+              Occupied Beds: {occupiedBedsCount}
+            </span>
+          </div>
 
           {/* Filter & Search Toolbar */}
           <div className="velora-toolbar-card">
@@ -345,6 +394,13 @@ function Rooms() {
 
           {/* Rooms Table */}
           <div className="velora-card">
+            <div className="velora-card-header">
+              <h5 className="fw-bold mb-0">Room Inventory</h5>
+              <span className="velora-pill velora-pill-brand tabular-nums">
+                {filteredRooms.length} Room{filteredRooms.length === 1 ? '' : 's'}
+              </span>
+            </div>
+
             <div className="table-responsive">
               <table className="table velora-table">
                 <thead>
@@ -372,7 +428,14 @@ function Rooms() {
                       <td colSpan="7">
                         <div className="velora-empty-state">
                           <div className="velora-empty-icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <svg
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                            >
                               <path d="M3 7v11m0-4h18m0 4v-8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2" />
                             </svg>
                           </div>
@@ -395,7 +458,7 @@ function Rooms() {
                           ) : (
                             <button
                               type="button"
-                              className="btn btn-sm btn-royal"
+                              className="btn btn-sm btn-navy"
                               onClick={openAddModal}
                             >
                               + Add First Room
@@ -426,11 +489,17 @@ function Rooms() {
                               <span className="text-secondary">{occupancyPercent}%</span>
                             </div>
                             <div className="velora-capacity-track">
-                              <div
+                              <motion.div
                                 className={`velora-capacity-fill ${
                                   room.status === 'Full' ? 'is-full' : ''
                                 }`}
-                                style={{ width: `${occupancyPercent}%` }}
+                                initial={
+                                  shouldReduceMotion
+                                    ? { width: `${occupancyPercent}%` }
+                                    : { width: 0 }
+                                }
+                                animate={{ width: `${occupancyPercent}%` }}
+                                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                               />
                             </div>
                           </td>
@@ -482,317 +551,323 @@ function Rooms() {
               </table>
             </div>
           </div>
-        </div>
+        </motion.div>
       </main>
 
-      {/* View Room Details & Residents Modal */}
-      {viewTarget && (
-        <div
-          className="modal fade show d-block velora-modal-backdrop"
-          tabIndex="-1"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setViewTarget(null);
-          }}
-        >
-          <div className="modal-dialog modal-lg modal-dialog-centered">
-            <div className="modal-content velora-modal-content">
-              <div className="modal-header velora-modal-header">
-                <div>
-                  <h5 className="modal-title fw-bold mb-0">
-                    Room {viewTarget.roomNumber} ({viewTarget.roomType})
-                  </h5>
-                  <small className="text-secondary">Capacity and active residents overview</small>
-                </div>
-                <button
-                  type="button"
-                  className="btn-close"
-                  aria-label="Close"
-                  onClick={() => setViewTarget(null)}
-                />
-              </div>
-
-              <div className="modal-body velora-modal-body">
-                <div className="velora-detail-grid mb-4">
-                  <div className="velora-detail-item">
-                    <div className="velora-detail-label">Status</div>
-                    <span
-                      className={`velora-status-badge ${
-                        viewTarget.status === 'Available'
-                          ? 'velora-status-success'
-                          : 'velora-status-danger'
-                      }`}
-                    >
-                      {viewTarget.status}
-                    </span>
+      {/* View, Add/Edit, and Delete Modals */}
+      <AnimatePresence>
+        {viewTarget && (
+          <motion.div
+            key="view-room-modal"
+            className="modal show d-block velora-modal-backdrop"
+            tabIndex="-1"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setViewTarget(null);
+            }}
+            {...backdropMotion}
+          >
+            <motion.div className="modal-dialog modal-lg modal-dialog-centered" {...dialogMotion}>
+              <div className="modal-content velora-modal-content">
+                <div className="modal-header velora-modal-header">
+                  <div>
+                    <h5 className="modal-title fw-bold mb-0">
+                      Room {viewTarget.roomNumber} ({viewTarget.roomType})
+                    </h5>
+                    <small className="text-secondary">Capacity and active residents overview</small>
                   </div>
-                  <div className="velora-detail-item">
-                    <div className="velora-detail-label">Occupancy</div>
-                    <div className="fw-bold tabular-nums">
-                      {viewTarget.occupiedBeds} / {viewTarget.totalCapacity} beds
-                    </div>
-                  </div>
-                  <div className="velora-detail-item">
-                    <div className="velora-detail-label">Available Capacity</div>
-                    <div className="fw-bold tabular-nums">
-                      {Math.max(0, viewTarget.totalCapacity - viewTarget.occupiedBeds)} bed(s)
-                    </div>
-                  </div>
-                  <div className="velora-detail-item">
-                    <div className="velora-detail-label">Monthly Fee</div>
-                    <div className="fw-bold tabular-nums">
-                      {formatCurrency(viewTarget.monthlyFee)}
-                    </div>
-                  </div>
-                </div>
-
-                <h6 className="fw-bold mb-2">Current Residents</h6>
-                {(allocationsByRoom[viewTarget._id] || []).length === 0 ? (
-                  <p className="text-secondary small mb-0">
-                    No students are currently assigned to this room.
-                  </p>
-                ) : (
-                  <div className="list-group">
-                    {allocationsByRoom[viewTarget._id].map((alloc) => (
-                      <div
-                        key={alloc._id}
-                        className="list-group-item d-flex justify-content-between align-items-center"
-                      >
-                        <div>
-                          <div className="fw-semibold">
-                            {alloc.student?.fullName || 'Removed Student'}
-                          </div>
-                          <small className="text-secondary">
-                            {alloc.student?.email} &middot; Assigned{' '}
-                            {formatDate(alloc.allocationDate)}
-                          </small>
-                        </div>
-                        <span className="velora-status-badge velora-status-success">Active</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="modal-footer velora-modal-footer justify-content-between">
-                <Link to="/allocations" className="btn btn-sm btn-soft-primary">
-                  Go to Allocations
-                </Link>
-                <div className="d-flex gap-2">
                   <button
                     type="button"
-                    className="btn btn-outline-navy btn-sm"
-                    onClick={() => {
-                      const target = viewTarget;
-                      setViewTarget(null);
-                      openEditModal(target);
-                    }}
-                  >
-                    Edit Room
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-navy btn-sm"
+                    className="btn-close"
+                    aria-label="Close"
                     onClick={() => setViewTarget(null)}
-                  >
-                    Close
-                  </button>
+                  />
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
-      {/* Add / Edit Room Modal */}
-      {showFormModal && (
-        <div
-          className="modal fade show d-block velora-modal-backdrop"
-          tabIndex="-1"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeFormModal();
-          }}
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content velora-modal-content">
-              <div className="modal-header velora-modal-header">
-                <h5 className="modal-title fw-bold">
-                  {editingRoom ? `Edit Room ${editingRoom.roomNumber}` : 'Add New Room'}
-                </h5>
-                <button
-                  type="button"
-                  className="btn-close"
-                  aria-label="Close"
-                  onClick={closeFormModal}
-                />
-              </div>
-
-              <form onSubmit={handleFormSubmit} noValidate>
                 <div className="modal-body velora-modal-body">
-                  {formError && (
-                    <div className="velora-alert velora-alert-danger py-2" role="alert">
-                      <span>{formError}</span>
+                  <div className="velora-detail-grid mb-4">
+                    <div className="velora-detail-item">
+                      <div className="velora-detail-label">Status</div>
+                      <span
+                        className={`velora-status-badge ${
+                          viewTarget.status === 'Available'
+                            ? 'velora-status-success'
+                            : 'velora-status-danger'
+                        }`}
+                      >
+                        {viewTarget.status}
+                      </span>
+                    </div>
+                    <div className="velora-detail-item">
+                      <div className="velora-detail-label">Occupancy</div>
+                      <div className="fw-bold tabular-nums">
+                        {viewTarget.occupiedBeds} / {viewTarget.totalCapacity} beds
+                      </div>
+                    </div>
+                    <div className="velora-detail-item">
+                      <div className="velora-detail-label">Available Capacity</div>
+                      <div className="fw-bold tabular-nums">
+                        {Math.max(0, viewTarget.totalCapacity - viewTarget.occupiedBeds)} bed(s)
+                      </div>
+                    </div>
+                    <div className="velora-detail-item">
+                      <div className="velora-detail-label">Monthly Fee</div>
+                      <div className="fw-bold tabular-nums">
+                        {formatCurrency(viewTarget.monthlyFee)}
+                      </div>
+                    </div>
+                  </div>
+
+                  <h6 className="fw-bold mb-2">Current Residents</h6>
+                  {(allocationsByRoom[viewTarget._id] || []).length === 0 ? (
+                    <p className="text-secondary small mb-0">
+                      No students are currently assigned to this room.
+                    </p>
+                  ) : (
+                    <div className="list-group">
+                      {allocationsByRoom[viewTarget._id].map((alloc) => (
+                        <div
+                          key={alloc._id}
+                          className="list-group-item d-flex justify-content-between align-items-center"
+                        >
+                          <div>
+                            <div className="fw-semibold">
+                              {alloc.student?.fullName || 'Removed Student'}
+                            </div>
+                            <small className="text-secondary">
+                              {alloc.student?.email} &middot; Assigned{' '}
+                              {formatDate(alloc.allocationDate)}
+                            </small>
+                          </div>
+                          <span className="velora-status-badge velora-status-success">Active</span>
+                        </div>
+                      ))}
                     </div>
                   )}
-
-                  <div className="mb-3">
-                    <label htmlFor="roomNumber" className="velora-label">
-                      Room Number <span className="text-danger">*</span>
-                    </label>
-                    <input
-                      id="roomNumber"
-                      type="text"
-                      name="roomNumber"
-                      className="form-control velora-input"
-                      placeholder="e.g., 101 or A-12"
-                      value={formData.roomNumber}
-                      onChange={handleFieldChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="mb-3">
-                    <label htmlFor="roomType" className="velora-label">
-                      Room Type <span className="text-danger">*</span>
-                    </label>
-                    <select
-                      id="roomType"
-                      name="roomType"
-                      className="form-select velora-input"
-                      value={formData.roomType}
-                      onChange={handleFieldChange}
-                    >
-                      {ROOM_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="mb-3">
-                    <label htmlFor="totalCapacity" className="velora-label">
-                      Total Capacity (Beds) <span className="text-danger">*</span>
-                    </label>
-                    <input
-                      id="totalCapacity"
-                      type="number"
-                      name="totalCapacity"
-                      min={editingRoom ? Math.max(1, editingRoom.occupiedBeds) : 1}
-                      max="20"
-                      className="form-control velora-input"
-                      value={formData.totalCapacity}
-                      onChange={handleFieldChange}
-                      required
-                    />
-                    {editingRoom && (
-                      <div className="form-text">
-                        Currently occupied beds: {editingRoom.occupiedBeds} (cannot set capacity
-                        lower than occupied beds)
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mb-1">
-                    <label htmlFor="monthlyFee" className="velora-label">
-                      Monthly Fee (PKR) <span className="text-danger">*</span>
-                    </label>
-                    <input
-                      id="monthlyFee"
-                      type="number"
-                      name="monthlyFee"
-                      min="0"
-                      className="form-control velora-input"
-                      placeholder="e.g., 15000"
-                      value={formData.monthlyFee}
-                      onChange={handleFieldChange}
-                      required
-                    />
-                  </div>
                 </div>
 
+                <div className="modal-footer velora-modal-footer justify-content-between">
+                  <Link to="/allocations" className="btn btn-sm btn-soft-primary">
+                    Go to Allocations
+                  </Link>
+                  <div className="d-flex gap-2">
+                    <button
+                      type="button"
+                      className="btn btn-outline-navy btn-sm"
+                      onClick={() => {
+                        const target = viewTarget;
+                        setViewTarget(null);
+                        openEditModal(target);
+                      }}
+                    >
+                      Edit Room
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-navy btn-sm"
+                      onClick={() => setViewTarget(null)}
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {showFormModal && (
+          <motion.div
+            key="form-room-modal"
+            className="modal show d-block velora-modal-backdrop"
+            tabIndex="-1"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeFormModal();
+            }}
+            {...backdropMotion}
+          >
+            <motion.div className="modal-dialog modal-dialog-centered" {...dialogMotion}>
+              <div className="modal-content velora-modal-content">
+                <div className="modal-header velora-modal-header">
+                  <h5 className="modal-title fw-bold">
+                    {editingRoom ? `Edit Room ${editingRoom.roomNumber}` : 'Add New Room'}
+                  </h5>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    aria-label="Close"
+                    onClick={closeFormModal}
+                  />
+                </div>
+
+                <form onSubmit={handleFormSubmit} noValidate>
+                  <div className="modal-body velora-modal-body">
+                    {formError && (
+                      <div className="velora-alert velora-alert-danger py-2" role="alert">
+                        <span>{formError}</span>
+                      </div>
+                    )}
+
+                    <div className="mb-3">
+                      <label htmlFor="roomNumber" className="velora-label">
+                        Room Number <span className="text-danger">*</span>
+                      </label>
+                      <input
+                        id="roomNumber"
+                        type="text"
+                        name="roomNumber"
+                        className="form-control velora-input"
+                        placeholder="e.g., 101 or A-12"
+                        value={formData.roomNumber}
+                        onChange={handleFieldChange}
+                        required
+                      />
+                    </div>
+
+                    <div className="mb-3">
+                      <label htmlFor="roomType" className="velora-label">
+                        Room Type <span className="text-danger">*</span>
+                      </label>
+                      <select
+                        id="roomType"
+                        name="roomType"
+                        className="form-select velora-input"
+                        value={formData.roomType}
+                        onChange={handleFieldChange}
+                      >
+                        {ROOM_TYPES.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="mb-3">
+                      <label htmlFor="totalCapacity" className="velora-label">
+                        Total Capacity (Beds) <span className="text-danger">*</span>
+                      </label>
+                      <input
+                        id="totalCapacity"
+                        type="number"
+                        name="totalCapacity"
+                        min={editingRoom ? Math.max(1, editingRoom.occupiedBeds) : 1}
+                        max="20"
+                        className="form-control velora-input"
+                        value={formData.totalCapacity}
+                        onChange={handleFieldChange}
+                        required
+                      />
+                      {editingRoom && (
+                        <div className="form-text">
+                          Currently occupied beds: {editingRoom.occupiedBeds} (cannot set capacity
+                          lower than occupied beds)
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mb-1">
+                      <label htmlFor="monthlyFee" className="velora-label">
+                        Monthly Fee (PKR) <span className="text-danger">*</span>
+                      </label>
+                      <input
+                        id="monthlyFee"
+                        type="number"
+                        name="monthlyFee"
+                        min="0"
+                        className="form-control velora-input"
+                        placeholder="e.g., 15000"
+                        value={formData.monthlyFee}
+                        onChange={handleFieldChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="modal-footer velora-modal-footer">
+                    <button
+                      type="button"
+                      className="btn btn-outline-navy"
+                      onClick={closeFormModal}
+                      disabled={submitting}
+                    >
+                      Cancel
+                    </button>
+                    <button type="submit" className="btn btn-navy" disabled={submitting}>
+                      {submitting
+                        ? 'Saving...'
+                        : editingRoom
+                        ? 'Update Room'
+                        : 'Save Room'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {deleteTarget && (
+          <motion.div
+            key="delete-room-modal"
+            className="modal show d-block velora-modal-backdrop"
+            tabIndex="-1"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget && !deleting) setDeleteTarget(null);
+            }}
+            {...backdropMotion}
+          >
+            <motion.div className="modal-dialog modal-dialog-centered" {...dialogMotion}>
+              <div className="modal-content velora-modal-content">
+                <div className="modal-header velora-modal-header">
+                  <h5 className="modal-title fw-bold text-danger">Confirm Room Deletion</h5>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    aria-label="Close"
+                    onClick={() => !deleting && setDeleteTarget(null)}
+                  />
+                </div>
+                <div className="modal-body velora-modal-body">
+                  Are you sure you want to delete <strong>Room {deleteTarget.roomNumber}</strong> (
+                  {deleteTarget.roomType})?
+                  {deleteTarget.occupiedBeds > 0 && (
+                    <div className="velora-alert velora-alert-info mt-3 mb-0 py-2 small">
+                      <span>
+                        Note: This room currently has {deleteTarget.occupiedBeds} active bed
+                        allocation(s). Deletion will be blocked until beds are released.
+                      </span>
+                    </div>
+                  )}
+                </div>
                 <div className="modal-footer velora-modal-footer">
                   <button
                     type="button"
                     className="btn btn-outline-navy"
-                    onClick={closeFormModal}
-                    disabled={submitting}
+                    onClick={() => setDeleteTarget(null)}
+                    disabled={deleting}
                   >
                     Cancel
                   </button>
-                  <button type="submit" className="btn btn-royal" disabled={submitting}>
-                    {submitting
-                      ? 'Saving...'
-                      : editingRoom
-                      ? 'Update Room'
-                      : 'Save Room'}
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    onClick={handleConfirmDelete}
+                    disabled={deleting}
+                  >
+                    {deleting ? 'Deleting...' : 'Delete Room'}
                   </button>
                 </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Delete Confirmation Modal */}
-      {deleteTarget && (
-        <div
-          className="modal fade show d-block velora-modal-backdrop"
-          tabIndex="-1"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && !deleting) setDeleteTarget(null);
-          }}
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content velora-modal-content">
-              <div className="modal-header velora-modal-header">
-                <h5 className="modal-title fw-bold text-danger">Confirm Room Deletion</h5>
-                <button
-                  type="button"
-                  className="btn-close"
-                  aria-label="Close"
-                  onClick={() => !deleting && setDeleteTarget(null)}
-                />
               </div>
-              <div className="modal-body velora-modal-body">
-                Are you sure you want to delete <strong>Room {deleteTarget.roomNumber}</strong> (
-                {deleteTarget.roomType})?
-                {deleteTarget.occupiedBeds > 0 && (
-                  <div className="velora-alert velora-alert-info mt-3 mb-0 py-2 small">
-                    <span>
-                      Note: This room currently has {deleteTarget.occupiedBeds} active bed
-                      allocation(s). Deletion will be blocked until beds are released.
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="modal-footer velora-modal-footer">
-                <button
-                  type="button"
-                  className="btn btn-outline-navy"
-                  onClick={() => setDeleteTarget(null)}
-                  disabled={deleting}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-danger"
-                  onClick={handleConfirmDelete}
-                  disabled={deleting}
-                >
-                  {deleting ? 'Deleting...' : 'Delete Room'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

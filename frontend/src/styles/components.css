@@ -2,10 +2,11 @@
    Reusable UI Components: Buttons, Cards, Badges, Tables, Modals, States
    ========================================================================== */
 
-/* Buttons */
-.btn-royal {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
+/* Monochrome Buttons */
+.btn-royal,
+.btn-navy {
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
   color: var(--palette-white);
   font-weight: 600;
   border-radius: var(--radius-md);
@@ -15,38 +16,22 @@
 }
 
 .btn-royal:hover,
-.btn-royal:focus-visible {
-  background-color: var(--color-secondary-hover);
-  border-color: var(--color-secondary-hover);
+.btn-royal:focus-visible,
+.btn-navy:hover,
+.btn-navy:focus-visible {
+  background-color: var(--palette-graphite-900);
+  border-color: var(--palette-graphite-900);
   color: var(--palette-white);
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  box-shadow: 0 8px 18px -8px rgba(9, 9, 11, 0.35);
 }
 
-.btn-royal:active {
+.btn-royal:active,
+.btn-navy:active {
   transform: translateY(1px);
 }
 
-.btn-navy {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--palette-white);
-  font-weight: 600;
-  border-radius: var(--radius-md);
-  padding: 0.5625rem 1.125rem;
-  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
-}
-
-.btn-navy:hover,
-.btn-navy:focus-visible {
-  background-color: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
-  color: var(--palette-white);
-  box-shadow: 0 4px 12px rgba(11, 30, 59, 0.22);
-}
-
 .btn-outline-navy {
-  background-color: transparent;
+  background-color: var(--palette-white);
   color: var(--color-primary);
   border: 1px solid var(--color-border-strong);
   font-weight: 600;
@@ -58,15 +43,15 @@
 
 .btn-outline-navy:hover,
 .btn-outline-navy:focus-visible {
-  background-color: var(--color-primary);
+  background-color: var(--palette-slate-50);
   border-color: var(--color-primary);
-  color: var(--palette-white);
+  color: var(--color-primary);
 }
 
 .btn-soft-danger {
   background-color: var(--color-danger-bg);
   color: var(--color-danger-text);
-  border: 1px solid transparent;
+  border: 1px solid rgba(185, 28, 28, 0.14);
   font-weight: 600;
   border-radius: var(--radius-md);
   transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
@@ -74,20 +59,23 @@
 
 .btn-soft-danger:hover {
   background-color: var(--palette-red-600);
+  border-color: var(--palette-red-600);
   color: var(--palette-white);
 }
 
 .btn-soft-primary {
-  background-color: var(--color-secondary-soft);
-  color: var(--color-secondary);
-  border: 1px solid rgba(29, 78, 216, 0.16);
+  background-color: var(--palette-slate-100);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
   font-weight: 600;
   border-radius: var(--radius-md);
-  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .btn-soft-primary:hover {
-  background-color: var(--color-secondary);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--palette-white);
 }
 
@@ -109,17 +97,6 @@
   gap: 0.75rem;
 }
 
-.velora-card-interactive {
-  transition: transform var(--duration-normal) ease, box-shadow var(--duration-normal) ease,
-    border-color var(--duration-normal) ease;
-}
-
-.velora-card-interactive:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(29, 78, 216, 0.25);
-}
-
 /* Pills & Badges */
 .velora-pill {
   display: inline-flex;
@@ -129,11 +106,14 @@
   font-size: 0.8125rem;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .velora-pill-brand {
-  background-color: var(--color-secondary-soft);
-  color: var(--color-secondary);
+  background-color: var(--palette-slate-100);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
 }
 
 .velora-status-badge {
@@ -175,8 +155,9 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-secondary-soft);
-  color: var(--color-secondary);
+  background-color: var(--palette-slate-100);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.8125rem;
@@ -187,8 +168,9 @@
 }
 
 .velora-avatar-navy {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: var(--palette-white);
+  background-color: var(--palette-white);
+  border-color: transparent;
+  color: var(--palette-obsidian);
 }
 
 /* Forms */
@@ -205,11 +187,12 @@
   padding: 0.5625rem 0.875rem;
   font-size: 0.9375rem;
   color: var(--color-text-primary);
+  background-color: var(--palette-white);
   transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .velora-input:focus {
-  border-color: var(--color-secondary);
+  border-color: var(--color-primary);
   box-shadow: var(--focus-ring);
 }
 
@@ -229,19 +212,19 @@
 }
 
 .velora-table thead th {
-  background-color: var(--color-surface-subtle);
-  color: var(--color-text-secondary);
+  background-color: var(--palette-slate-50);
+  color: var(--color-text-muted);
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.875rem 1.125rem;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
 }
 
 .velora-table tbody td {
-  padding: 0.9375rem 1.125rem;
+  padding: 0.9rem 1rem;
   vertical-align: middle;
   font-size: 0.925rem;
   border-bottom: 1px solid var(--palette-slate-100);
@@ -280,16 +263,11 @@
   color: var(--color-danger-text);
 }
 
-.velora-alert-info {
-  background-color: var(--color-secondary-soft);
-  border-color: #bfdbfe;
-  color: var(--palette-royal-700);
-}
-
 /* Modals */
 .velora-modal-backdrop {
-  background-color: rgba(7, 20, 38, 0.6);
-  backdrop-filter: blur(2px);
+  background-color: rgba(9, 9, 11, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .velora-modal-content {
@@ -297,11 +275,12 @@
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+  background-color: var(--palette-white);
 }
 
 .velora-modal-header {
   padding: 1.125rem 1.375rem;
-  background-color: var(--color-surface-subtle);
+  background-color: var(--palette-slate-50);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -311,7 +290,7 @@
 
 .velora-modal-footer {
   padding: 1rem 1.375rem;
-  background-color: var(--color-surface-subtle);
+  background-color: var(--palette-slate-50);
   border-top: 1px solid var(--color-border);
 }
 
@@ -319,7 +298,7 @@
 @keyframes veloraPulse {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.5;
   }
   50% {
     opacity: 1;
@@ -338,11 +317,12 @@
 }
 
 .velora-empty-icon {
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-secondary-soft);
-  color: var(--color-secondary);
+  background-color: var(--palette-slate-100);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;

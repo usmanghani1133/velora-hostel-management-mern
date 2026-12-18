@@ -15,8 +15,8 @@ Hostel administrators often struggle with manual paper registers or disconnected
 ## 2. Project Objectives
 
 - Implement a clean, separated **Client–Server REST API architecture** using React (Vite) on the frontend and Express.js on the backend.
-- Organize the frontend cleanly into dedicated **`public/`** (monochrome marketing & onboarding) and **`admin/`** (protected hostel operations) folders.
-- Enhance user interactions on the public website using **Framer Motion** animations while respecting OS reduced-motion preferences (`MotionConfig`).
+- Organize the frontend cleanly into dedicated **`public/`** (marketing & onboarding) and **`admin/`** (protected hostel operations) folders sharing one unified **Black & White luxury SaaS** design system.
+- Enhance interactions across both public pages and the admin panel using **Framer Motion** animations while respecting OS reduced-motion preferences (`MotionConfig`).
 - Store and retrieve persistent hostel records in **MongoDB** (`velora_hostel_db` locally or via MongoDB Atlas).
 - Secure admin access using **bcryptjs** password hashing and **JWT (JSON Web Token)** authentication.
 - Enforce real-world **Room Allocation business rules** (no duplicate active allocations per student, no over-capacity bookings, automatic occupancy synchronization on allocation and release).
@@ -47,12 +47,13 @@ Hostel administrators often struggle with manual paper registers or disconnected
 - **`pages/Signup.jsx` & `pages/Signin.jsx`**: Split-screen monochrome admin registration and login pages with inline field validation, password toggles, strength meter, and clean API feedback.
 
 ### Admin Frontend (`frontend/src/admin/`)
-- Protected behind `ProtectedRoute.jsx`, which verifies a valid non-expired JWT before rendering admin workspaces.
-- **`components/Sidebar.jsx`**: Persistent desktop sidebar and responsive mobile menu (`Dashboard`, `Students`, `Rooms`, `Allocations`, `Logout`).
-- **`pages/Dashboard.jsx`**: Displays live MongoDB statistics (Total Students, Total Rooms, Available Rooms, Occupied Rooms), bed utilization progress bar, Quick Actions, and recent activity tables.
-- **`pages/Students.jsx`**: Complete Student CRUD (Add, View, Debounced Search, Sort, Edit, Delete confirmation) with allocation status indicators.
-- **`pages/Rooms.jsx`**: Complete Room CRUD (`Single`, `Double`, `Triple`, `Shared`), filters, capacity progress bars, and resident modal inspection.
-- **`pages/Allocations.jsx`**: Rule-checked Room Allocation & Release workspace that previews occupancy impact and blocks invalid/duplicate bookings.
+- Protected behind `ProtectedRoute.jsx`, which verifies a valid non-expired JWT before rendering admin workspaces, and styled in the same **Black & White** obsidian, charcoal, and crisp white theme as the public website.
+- **`components/Sidebar.jsx`**: Persistent deep black (`#09090b`) collapsible desktop sidebar and Framer Motion mobile drawer (`Dashboard`, `Students`, `Rooms`, `Allocations`, `Logout`) with clear white active indicators.
+- **`components/AdminHeader.jsx`**: Sticky top header bar rendering the current breadcrumb trail, page title, welcome subtitle, primary action slot, and signed-in admin profile chip.
+- **`pages/Dashboard.jsx`**: Displays live MongoDB KPIs (**Total Students**, **Total Rooms**, **Occupied Beds**, **Available Beds**), an animated inline SVG occupancy donut ring & utilization bar, Quick Actions, Recent Students & Recent Allocations tables, and a **Recent Activity** feed sorted chronologically from actual MongoDB timestamps.
+- **`pages/Students.jsx`**: Complete Student CRUD (Add, View, Debounced Search, Allocation Status Filter, Sort, Edit, Delete confirmation) with live summary counters and Framer Motion modals.
+- **`pages/Rooms.jsx`**: Complete Room CRUD (`Single`, `Double`, `Triple`, `Shared`), summary counters, type/status filters, animated bed capacity bars, and resident modal inspection.
+- **`pages/Allocations.jsx`**: Rule-checked Room Allocation & Release workspace displaying bed occupancy indicators per lease, status filters, live preview, and animated confirmation modals.
 
 ### Shared Frontend Layer (`frontend/src/services/` & `frontend/src/styles/`)
 - **`services/api.js`**: Centralizes `fetch()` REST calls, `Authorization: Bearer <token>` injection, token validation helpers, clean 5xx/network error normalization, and date/currency formatters.
@@ -97,6 +98,7 @@ velora-hostel-management-mern/
 │   │   │       └── public.css
 │   │   ├── admin/
 │   │   │   ├── components/
+│   │   │   │   ├── AdminHeader.jsx
 │   │   │   │   ├── ProtectedRoute.jsx
 │   │   │   │   └── Sidebar.jsx
 │   │   │   ├── pages/

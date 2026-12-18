@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Room Management Page Styles
+   Room Management Page Styles — Monochrome Theme
    ========================================================================== */
 
 .velora-filter-pills {
@@ -22,13 +22,13 @@
 }
 
 .velora-filter-pill:hover {
-  border-color: var(--color-secondary);
-  color: var(--color-secondary);
+  border-color: var(--palette-obsidian);
+  color: var(--palette-obsidian);
 }
 
 .velora-filter-pill.active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--palette-obsidian);
+  border-color: var(--palette-obsidian);
   color: var(--palette-white);
 }
 
@@ -39,7 +39,8 @@
 .velora-capacity-track {
   height: 7px;
   border-radius: var(--radius-pill);
-  background-color: var(--palette-slate-200);
+  background-color: var(--palette-slate-100);
+  border: 1px solid var(--color-border);
   overflow: hidden;
   margin-top: 0.35rem;
 }
@@ -47,7 +48,7 @@
 .velora-capacity-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background-color: var(--color-secondary);
+  background-color: var(--palette-obsidian);
   transition: width var(--duration-normal) ease;
 }
 
@@ -56,10 +57,11 @@
 }
 
 .velora-room-type-tag {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  background-color: var(--color-secondary-soft);
-  color: var(--color-secondary);
+  background-color: var(--palette-slate-100);
+  border: 1px solid var(--color-border);
+  color: var(--palette-obsidian);
   padding: 0.22rem 0.6rem;
   border-radius: var(--radius-sm);
 }

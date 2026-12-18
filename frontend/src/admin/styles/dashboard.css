@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Admin Dashboard Page Styles
+   Admin Dashboard Page Styles — Monochrome KPIs, Chart & Activity Feed
    ========================================================================== */
 
 .velora-kpi-card {
@@ -11,11 +11,11 @@
   height: 100%;
   position: relative;
   overflow: hidden;
-  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .velora-kpi-card:hover {
-  transform: translateY(-2px);
+  border-color: var(--palette-obsidian);
   box-shadow: var(--shadow-md);
 }
 
@@ -25,68 +25,73 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
-  background-color: var(--color-secondary);
+  height: 3px;
+  background-color: var(--palette-obsidian);
 }
 
-.velora-kpi-card.kpi-navy::before {
-  background-color: var(--color-primary);
+.velora-kpi-card.kpi-charcoal::before {
+  background-color: var(--palette-slate-600);
 }
 
-.velora-kpi-card.kpi-success::before {
-  background-color: var(--palette-green-600);
-}
-
-.velora-kpi-card.kpi-amber::before {
-  background-color: var(--palette-amber-500);
+.velora-kpi-card.kpi-graphite::before {
+  background-color: var(--palette-slate-500);
 }
 
 .velora-kpi-icon {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-secondary-soft);
-  color: var(--color-secondary);
+  background-color: var(--palette-slate-100);
+  border: 1px solid var(--color-border);
+  color: var(--palette-obsidian);
 }
 
-.velora-kpi-icon.icon-navy {
-  background-color: #e2e8f0;
-  color: var(--color-primary-dark);
-}
-
-.velora-kpi-icon.icon-success {
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-}
-
-.velora-kpi-icon.icon-amber {
-  background-color: var(--color-warning-bg);
-  color: var(--color-warning-text);
+.velora-kpi-icon.icon-inverted {
+  background-color: var(--palette-obsidian);
+  border-color: var(--palette-obsidian);
+  color: var(--palette-white);
 }
 
 .velora-kpi-value {
-  font-family: var(--font-heading);
-  font-size: 2rem;
+  font-family: var(--font-mono);
+  font-size: 2.05rem;
   font-weight: 800;
   line-height: 1.1;
-  color: var(--color-primary-dark);
+  color: var(--palette-obsidian);
 }
 
 .velora-occupancy-bar-track {
   height: 10px;
   border-radius: var(--radius-pill);
   background-color: var(--palette-slate-100);
+  border: 1px solid var(--color-border);
   overflow: hidden;
 }
 
 .velora-occupancy-bar-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background-color: var(--color-secondary);
-  transition: width 0.4s ease;
+  background-color: var(--palette-obsidian);
+}
+
+.velora-donut-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+}
+
+.velora-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .velora-quick-action-tile {
@@ -94,10 +99,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.95rem 1.125rem;
+  padding: 0.9rem 1.1rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  background-color: var(--color-surface-subtle);
+  background-color: var(--palette-slate-50);
   text-decoration: none;
   color: var(--color-text-primary);
   transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease,
@@ -105,7 +110,33 @@
 }
 
 .velora-quick-action-tile:hover {
-  border-color: var(--color-secondary);
-  background-color: var(--color-secondary-soft);
-  transform: translateX(2px);
+  border-color: var(--palette-obsidian);
+  background-color: var(--palette-white);
+  transform: translateX(3px);
+}
+
+.velora-activity-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--palette-slate-100);
+}
+
+.velora-activity-item:last-child {
+  border-bottom: none;
+}
+
+.velora-activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--palette-obsidian);
+  margin-top: 0.42rem;
+  flex-shrink: 0;
+}
+
+.velora-activity-dot.dot-muted {
+  background-color: var(--palette-slate-500);
 }

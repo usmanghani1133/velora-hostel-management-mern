@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Sidebar from '../components/Sidebar';
+import AdminHeader from '../components/AdminHeader';
 import {
   createAllocation,
   deleteAllocation,
@@ -15,6 +17,8 @@ import {
 } from '../../services/api';
 
 function Allocations() {
+  const shouldReduceMotion = useReducedMotion();
+
   const [allocations, setAllocations] = useState([]);
   const [students, setStudents] = useState([]);
   const [rooms, setRooms] = useState([]);
@@ -180,21 +184,51 @@ function Allocations() {
     return matchesStatus && matchesSearch;
   });
 
+  const hasFilters = Boolean(searchQuery.trim()) || statusFilter !== 'All';
+
+  const workspaceMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 10 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+      };
+
+  const backdropMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0 },
+        transition: { duration: 0.18 },
+      };
+
+  const dialogMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 10, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 8, scale: 0.98 },
+        transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+      };
+
   return (
     <div className="admin-shell">
       <Sidebar />
 
       <main className="admin-main">
-        <div className="admin-workspace-content velora-fade-in">
-          <div className="admin-page-header">
-            <div>
-              <h1 className="admin-page-title">Room Allocation</h1>
-              <p className="admin-page-subtitle">
-                Assign available beds to students and automatically synchronize hostel occupancy
-              </p>
-            </div>
-          </div>
+        <AdminHeader
+          title="Room Allocation"
+          breadcrumb="Allocations"
+          subtitle="Assign available beds to students and synchronize hostel occupancy in real time."
+          actions={
+            <Link to="/rooms" className="btn btn-outline-navy btn-sm px-3">
+              View Rooms
+            </Link>
+          }
+        />
 
+        <motion.div className="admin-workspace-content" {...workspaceMotion}>
           {success && (
             <div className="velora-alert velora-alert-success" role="alert">
               <span>{success}</span>
@@ -219,7 +253,7 @@ function Allocations() {
             </div>
           )}
 
-          {/* Live Summary Strip */}
+          {/* Monochrome Live Summary Strip */}
           <div className="velora-summary-strip">
             <div className="velora-summary-chip">
               <div>
@@ -234,9 +268,7 @@ function Allocations() {
             <div className="velora-summary-chip">
               <div>
                 <div className="small text-secondary fw-semibold">Open Beds Available</div>
-                <div className="velora-summary-chip-value tabular-nums text-primary">
-                  {totalFreeBeds}
-                </div>
+                <div className="velora-summary-chip-value tabular-nums">{totalFreeBeds}</div>
               </div>
               <Link to="/rooms" className="btn btn-sm btn-soft-primary">
                 Rooms
@@ -367,7 +399,7 @@ function Allocations() {
                 <div className="col-md-4 col-lg-1 d-grid">
                   <button
                     type="submit"
-                    className="btn btn-royal"
+                    className="btn btn-navy"
                     disabled={submitting || loading}
                   >
                     {submitting ? '...' : 'Assign'}
@@ -416,8 +448,8 @@ function Allocations() {
                 </div>
               </div>
 
-              <div className="col-md-5">
-                <div className="velora-search-input-wrap">
+              <div className="col-md-5 d-flex align-items-center gap-2">
+                <div className="velora-search-input-wrap flex-grow-1">
                   <svg
                     className="velora-search-icon"
                     width="16"
@@ -440,19 +472,38 @@ function Allocations() {
                     aria-label="Filter allocations by student or room"
                   />
                 </div>
+                {hasFilters && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-navy flex-shrink-0"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setStatusFilter('All');
+                    }}
+                  >
+                    Reset
+                  </button>
+                )}
               </div>
             </div>
           </div>
 
           {/* Allocations Table */}
           <div className="velora-card">
+            <div className="velora-card-header">
+              <h5 className="fw-bold mb-0">Allocation History &amp; Active Leases</h5>
+              <span className="velora-pill velora-pill-brand tabular-nums">
+                {filteredAllocations.length} Record{filteredAllocations.length === 1 ? '' : 's'}
+              </span>
+            </div>
+
             <div className="table-responsive">
               <table className="table velora-table">
                 <thead>
                   <tr>
                     <th>Student</th>
                     <th>Room</th>
-                    <th>Occupancy</th>
+                    <th>Room Occupancy</th>
                     <th>Allocation Date</th>
                     <th>Monthly Fee</th>
                     <th>Status</th>
@@ -473,206 +524,242 @@ function Allocations() {
                       <td colSpan="7">
                         <div className="velora-empty-state">
                           <div className="velora-empty-icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <svg
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                            >
                               <path d="M9 11l3 3L22 4" />
                               <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                             </svg>
                           </div>
                           <h6 className="fw-bold mb-1">No Allocations Found</h6>
                           <p className="text-secondary small mb-0">
-                            {searchQuery || statusFilter !== 'All'
-                              ? 'Try adjusting your status tab or search term.'
+                            {hasFilters
+                              ? 'Try adjusting your status filter or search query.'
                               : 'Select a student and an available room above to create your first allocation.'}
                           </p>
                         </div>
                       </td>
                     </tr>
                   ) : (
-                    filteredAllocations.map((item) => (
-                      <tr key={item._id}>
-                        <td>
-                          <div className="d-flex align-items-center gap-2">
-                            <span className="velora-avatar" aria-hidden="true">
-                              {getInitials(item.student?.fullName)}
-                            </span>
-                            <div>
-                              <div className="fw-semibold">
-                                {item.student?.fullName || 'Removed Student'}
+                    filteredAllocations.map((item) => {
+                      const roomOccPercent =
+                        item.room && item.room.totalCapacity > 0
+                          ? Math.round((item.room.occupiedBeds / item.room.totalCapacity) * 100)
+                          : 0;
+
+                      return (
+                        <tr key={item._id}>
+                          <td>
+                            <div className="d-flex align-items-center gap-2">
+                              <span className="velora-avatar" aria-hidden="true">
+                                {getInitials(item.student?.fullName)}
+                              </span>
+                              <div>
+                                <div className="fw-semibold">
+                                  {item.student?.fullName || 'Removed Student'}
+                                </div>
+                                <small className="text-secondary">
+                                  {item.student?.email || 'No email'}
+                                </small>
                               </div>
-                              <small className="text-secondary">
-                                {item.student?.email || 'No email'}
-                              </small>
                             </div>
-                          </div>
-                        </td>
-                        <td>
-                          {item.room ? (
-                            <div>
-                              <div className="fw-semibold">Room {item.room.roomNumber}</div>
-                              <small className="text-secondary">{item.room.roomType}</small>
-                            </div>
-                          ) : (
-                            'Removed Room'
-                          )}
-                        </td>
-                        <td className="tabular-nums">
-                          {item.room
-                            ? `${item.room.occupiedBeds} / ${item.room.totalCapacity} beds`
-                            : '—'}
-                        </td>
-                        <td className="text-secondary tabular-nums">
-                          {formatDate(item.allocationDate)}
-                        </td>
-                        <td className="fw-medium tabular-nums">
-                          {formatCurrency(item.monthlyFee)}
-                        </td>
-                        <td>
-                          <span
-                            className={`velora-status-badge ${
-                              item.status === 'Active'
-                                ? 'velora-status-success'
-                                : 'velora-status-muted'
-                            }`}
-                          >
-                            {item.status}
-                          </span>
-                        </td>
-                        <td className="text-end text-nowrap">
-                          {item.status === 'Active' && (
+                          </td>
+                          <td>
+                            {item.room ? (
+                              <div>
+                                <div className="fw-semibold">Room {item.room.roomNumber}</div>
+                                <small className="text-secondary">{item.room.roomType}</small>
+                              </div>
+                            ) : (
+                              'Removed Room'
+                            )}
+                          </td>
+                          <td className="velora-capacity-cell">
+                            {item.room ? (
+                              <div>
+                                <div className="d-flex justify-content-between small tabular-nums">
+                                  <span>
+                                    {item.room.occupiedBeds} / {item.room.totalCapacity} beds
+                                  </span>
+                                  <span className="text-secondary">{roomOccPercent}%</span>
+                                </div>
+                                <div className="velora-capacity-track">
+                                  <div
+                                    className={`velora-capacity-fill ${
+                                      item.room.status === 'Full' ? 'is-full' : ''
+                                    }`}
+                                    style={{ width: `${roomOccPercent}%` }}
+                                  />
+                                </div>
+                              </div>
+                            ) : (
+                              '—'
+                            )}
+                          </td>
+                          <td className="text-secondary tabular-nums">
+                            {formatDate(item.allocationDate)}
+                          </td>
+                          <td className="fw-medium tabular-nums">
+                            {formatCurrency(item.monthlyFee)}
+                          </td>
+                          <td>
+                            <span
+                              className={`velora-status-badge ${
+                                item.status === 'Active'
+                                  ? 'velora-status-success'
+                                  : 'velora-status-muted'
+                              }`}
+                            >
+                              {item.status}
+                            </span>
+                          </td>
+                          <td className="text-end text-nowrap">
+                            {item.status === 'Active' && (
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-soft-primary me-2"
+                                onClick={() => setReleaseTarget(item)}
+                                disabled={busyId === item._id}
+                              >
+                                Release Room
+                              </button>
+                            )}
                             <button
                               type="button"
-                              className="btn btn-sm btn-soft-primary me-2"
-                              onClick={() => setReleaseTarget(item)}
+                              className="btn btn-sm btn-soft-danger"
+                              onClick={() => setDeleteTarget(item)}
                               disabled={busyId === item._id}
                             >
-                              Release Room
+                              Delete
                             </button>
-                          )}
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-soft-danger"
-                            onClick={() => setDeleteTarget(item)}
-                            disabled={busyId === item._id}
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </tr>
-                    ))
+                          </td>
+                        </tr>
+                      );
+                    })
                   )}
                 </tbody>
               </table>
             </div>
           </div>
-        </div>
+        </motion.div>
       </main>
 
-      {/* Release Confirmation Modal */}
-      {releaseTarget && (
-        <div
-          className="modal fade show d-block velora-modal-backdrop"
-          tabIndex="-1"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && !busyId) setReleaseTarget(null);
-          }}
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content velora-modal-content">
-              <div className="modal-header velora-modal-header">
-                <h5 className="modal-title fw-bold">Confirm Room Release</h5>
-                <button
-                  type="button"
-                  className="btn-close"
-                  aria-label="Close"
-                  onClick={() => !busyId && setReleaseTarget(null)}
-                />
+      {/* Release & Delete Confirmation Modals */}
+      <AnimatePresence>
+        {releaseTarget && (
+          <motion.div
+            key="release-allocation-modal"
+            className="modal show d-block velora-modal-backdrop"
+            tabIndex="-1"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget && !busyId) setReleaseTarget(null);
+            }}
+            {...backdropMotion}
+          >
+            <motion.div className="modal-dialog modal-dialog-centered" {...dialogMotion}>
+              <div className="modal-content velora-modal-content">
+                <div className="modal-header velora-modal-header">
+                  <h5 className="modal-title fw-bold">Confirm Room Release</h5>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    aria-label="Close"
+                    onClick={() => !busyId && setReleaseTarget(null)}
+                  />
+                </div>
+                <div className="modal-body velora-modal-body">
+                  Release <strong>Room {releaseTarget.room?.roomNumber}</strong> from{' '}
+                  <strong>{releaseTarget.student?.fullName}</strong>? This will mark the
+                  allocation as <strong>Released</strong> and free 1 bed in the room.
+                </div>
+                <div className="modal-footer velora-modal-footer">
+                  <button
+                    type="button"
+                    className="btn btn-outline-navy"
+                    onClick={() => setReleaseTarget(null)}
+                    disabled={Boolean(busyId)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-navy"
+                    onClick={handleConfirmRelease}
+                    disabled={Boolean(busyId)}
+                  >
+                    {busyId ? 'Releasing...' : 'Confirm Release'}
+                  </button>
+                </div>
               </div>
-              <div className="modal-body velora-modal-body">
-                Release <strong>Room {releaseTarget.room?.roomNumber}</strong> from{' '}
-                <strong>{releaseTarget.student?.fullName}</strong>? This will mark the
-                allocation as <strong>Released</strong> and free 1 bed in the room.
-              </div>
-              <div className="modal-footer velora-modal-footer">
-                <button
-                  type="button"
-                  className="btn btn-outline-navy"
-                  onClick={() => setReleaseTarget(null)}
-                  disabled={Boolean(busyId)}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-royal"
-                  onClick={handleConfirmRelease}
-                  disabled={Boolean(busyId)}
-                >
-                  {busyId ? 'Releasing...' : 'Confirm Release'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
 
-      {/* Delete Confirmation Modal */}
-      {deleteTarget && (
-        <div
-          className="modal fade show d-block velora-modal-backdrop"
-          tabIndex="-1"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && !busyId) setDeleteTarget(null);
-          }}
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content velora-modal-content">
-              <div className="modal-header velora-modal-header">
-                <h5 className="modal-title fw-bold text-danger">Delete Allocation Record</h5>
-                <button
-                  type="button"
-                  className="btn-close"
-                  aria-label="Close"
-                  onClick={() => !busyId && setDeleteTarget(null)}
-                />
+        {deleteTarget && (
+          <motion.div
+            key="delete-allocation-modal"
+            className="modal show d-block velora-modal-backdrop"
+            tabIndex="-1"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget && !busyId) setDeleteTarget(null);
+            }}
+            {...backdropMotion}
+          >
+            <motion.div className="modal-dialog modal-dialog-centered" {...dialogMotion}>
+              <div className="modal-content velora-modal-content">
+                <div className="modal-header velora-modal-header">
+                  <h5 className="modal-title fw-bold text-danger">Delete Allocation Record</h5>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    aria-label="Close"
+                    onClick={() => !busyId && setDeleteTarget(null)}
+                  />
+                </div>
+                <div className="modal-body velora-modal-body">
+                  Are you sure you want to delete this allocation record for{' '}
+                  <strong>{deleteTarget.student?.fullName || 'this student'}</strong>?
+                  {deleteTarget.status === 'Active' && (
+                    <div className="velora-alert velora-alert-info mt-3 mb-0 py-2 small">
+                      <span>
+                        Because this allocation is still Active, deleting it will automatically free
+                        1 occupied bed in Room {deleteTarget.room?.roomNumber}.
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div className="modal-footer velora-modal-footer">
+                  <button
+                    type="button"
+                    className="btn btn-outline-navy"
+                    onClick={() => setDeleteTarget(null)}
+                    disabled={Boolean(busyId)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    onClick={handleConfirmDelete}
+                    disabled={Boolean(busyId)}
+                  >
+                    {busyId ? 'Deleting...' : 'Delete Allocation'}
+                  </button>
+                </div>
               </div>
-              <div className="modal-body velora-modal-body">
-                Are you sure you want to delete this allocation record for{' '}
-                <strong>{deleteTarget.student?.fullName || 'this student'}</strong>?
-                {deleteTarget.status === 'Active' && (
-                  <div className="velora-alert velora-alert-info mt-3 mb-0 py-2 small">
-                    <span>
-                      Because this allocation is still Active, deleting it will automatically free
-                      1 occupied bed in Room {deleteTarget.room?.roomNumber}.
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="modal-footer velora-modal-footer">
-                <button
-                  type="button"
-                  className="btn btn-outline-navy"
-                  onClick={() => setDeleteTarget(null)}
-                  disabled={Boolean(busyId)}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-danger"
-                  onClick={handleConfirmDelete}
-                  disabled={Boolean(busyId)}
-                >
-                  {busyId ? 'Deleting...' : 'Delete Allocation'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
