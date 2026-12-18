@@ -15,9 +15,6 @@ dotenv.config({ path: envFile });
 
 const app = express();
 
-// Connect to configured MongoDB database (.env by default, or .env.atlas when specified)
-connectDB();
-
 // Middleware
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
@@ -38,6 +35,16 @@ app.use(
   })
 );
 app.use(express.json());
+
+// Ensure MongoDB connection is ready before handling requests (for both local & serverless runs)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+});
 
 // Health check route
 app.get('/api/health', (req, res) => {
@@ -86,8 +93,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  connectDB().catch(() => process.exit(1));
 
-app.listen(PORT, () => {
-  console.log(`Velora Backend Server running on http://localhost:${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Velora Backend Server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

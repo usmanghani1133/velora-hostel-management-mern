@@ -1,18 +1,32 @@
 const mongoose = require('mongoose');
 
+let connectionPromise = null;
+
 /**
- * Connects Express server to the local MongoDB database (velora_hostel_db).
+ * Connects Express server to MongoDB (local or Atlas via MONGO_URI) and reuses cached connections.
  */
 const connectDB = async () => {
-  const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/velora_hostel_db';
-
-  try {
-    const conn = await mongoose.connect(mongoUri);
-    console.log(`MongoDB Connected: ${conn.connection.host} (DB: ${conn.connection.name})`);
-  } catch (error) {
-    console.error(`MongoDB Connection Error: ${error.message}`);
-    process.exit(1);
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
   }
+
+  if (!connectionPromise) {
+    const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/velora_hostel_db';
+
+    connectionPromise = mongoose
+      .connect(mongoUri, { serverSelectionTimeoutMS: 10000 })
+      .then((conn) => {
+        console.log(`MongoDB Connected: ${conn.connection.host} (DB: ${conn.connection.name})`);
+        return conn.connection;
+      })
+      .catch((error) => {
+        connectionPromise = null;
+        console.error(`MongoDB Connection Error: ${error.message}`);
+        throw error;
+      });
+  }
+
+  return connectionPromise;
 };
 
 module.exports = connectDB;

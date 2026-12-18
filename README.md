@@ -109,6 +109,8 @@ velora-hostel-management-mern/
 │   └── vite.config.js
 │
 ├── backend/
+│   ├── api/
+│   │   └── index.js
 │   ├── src/
 │   │   ├── config/
 │   │   │   └── db.js
@@ -134,7 +136,8 @@ velora-hostel-management-mern/
 │   │   └── server.js
 │   ├── .env.example
 │   ├── .env.atlas.example
-│   └── package.json
+│   ├── package.json
+│   └── vercel.json
 │
 ├── README.md
 ├── VIVA_PREPARATION.md
