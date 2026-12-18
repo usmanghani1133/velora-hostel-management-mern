@@ -167,7 +167,7 @@ function Signup() {
                           </li>
                           <li className="velora-auth-aside-item">
                             <span className="velora-auth-aside-check" aria-hidden="true">✓</span>
-                            <span>Direct persistence in local MongoDB</span>
+                            <span>Secure persistence in MongoDB</span>
                           </li>
                         </ul>
                       </div>

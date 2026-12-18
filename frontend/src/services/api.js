@@ -58,10 +58,15 @@ const apiRequest = async (endpoint, options = {}) => {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...options,
-    headers,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new Error('Unable to connect to the server. Please check your internet connection and try again.');
+  }
 
   let data = null;
   try {
@@ -77,7 +82,16 @@ const apiRequest = async (endpoint, options = {}) => {
         window.location.assign('/signin');
       }
     }
-    throw new Error(data?.message || `Request failed with status ${response.status}`);
+
+    const rawMessage = data?.message || '';
+    const isTechnicalError =
+      response.status >= 500 ||
+      /bad auth|authentication failed|mongo|econnrefused|etimedout|topology/i.test(rawMessage);
+    const friendlyMessage = isTechnicalError
+      ? 'Service is temporarily unavailable. Please try again in a moment.'
+      : rawMessage || `Request failed with status ${response.status}`;
+
+    throw new Error(friendlyMessage);
   }
 
   return data;

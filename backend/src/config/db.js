@@ -10,6 +10,10 @@ const connectDB = async () => {
     return mongoose.connection;
   }
 
+  if (mongoose.connection.readyState === 0 || mongoose.connection.readyState === 3) {
+    connectionPromise = null;
+  }
+
   if (!connectionPromise) {
     const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/velora_hostel_db';
 

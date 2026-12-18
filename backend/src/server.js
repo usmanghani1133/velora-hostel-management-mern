@@ -70,7 +70,7 @@ app.use((req, res) => {
 
 // Centralized Error Handler
 app.use((err, req, res, next) => {
-  console.error('API Error:', err.message);
+  console.error('API Error:', err.name, err.message);
 
   if (err.name === 'CastError') {
     return res.status(400).json({ message: 'Invalid ID format provided.' });
@@ -88,8 +88,28 @@ app.use((err, req, res, next) => {
     });
   }
 
-  return res.status(err.statusCode || 500).json({
-    message: err.message || 'Internal server error.',
+  const isDatabaseError =
+    err.name?.startsWith('Mongo') ||
+    Boolean(err.errorResponse) ||
+    /bad auth|authentication failed|topology|server selection|econnrefused|etimedout/i.test(
+      err.message || ''
+    );
+
+  if (isDatabaseError) {
+    return res.status(503).json({
+      message: 'Database service is temporarily unavailable. Please try again in a moment.',
+    });
+  }
+
+  const statusCode = err.statusCode || 500;
+  if (statusCode >= 500) {
+    return res.status(statusCode).json({
+      message: 'Something went wrong on the server. Please try again later.',
+    });
+  }
+
+  return res.status(statusCode).json({
+    message: err.message || 'Request failed.',
   });
 });
 
